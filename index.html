@@ -2567,6 +2567,12 @@ if (typeof fetch === 'function'){
     const ipEl = document.querySelector('.ip-pill');
     if (ipEl && SYNC_ONLINE && SYNC_STATUS.ip) ipEl.innerHTML = '🌐 ' + SYNC_STATUS.ip + ' <span class="muted small">скопировать</span>';
     render();
+    // Автоматическая синхронизация данных с плагином при старте
+    if (SYNC_ONLINE){
+      syncPull().then(function(ok){
+        if (ok){ render(); }
+      });
+    }
   });
 }
 </script>
