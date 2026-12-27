@@ -901,7 +901,7 @@ ensureAdmin();
 
 /* ============ синхронизация с плагином (тихо, без визуала) ============ */
 const SYNC_URL = (() => {
-  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'http://127.0.0.1:8777'; }
+  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'https://bedroom-ref-ooo-card.trycloudflare.com'; }
   catch (e) { return 'http://127.0.0.1:8777'; }
 })();
 let SYNC_ONLINE = false;
