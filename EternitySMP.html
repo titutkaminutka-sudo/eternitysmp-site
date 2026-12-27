@@ -1472,7 +1472,7 @@ function admContent(){
       <div class="full"><label class="label">Подзаголовок на главной</label><textarea class="textarea" id="c_heroSub">${esc(c.heroSub)}</textarea></div>
       <div class="full"><label class="label">Объявление (жёлтая плашка под шапкой)</label><textarea class="textarea" id="c_announce">${esc(c.announcement)}</textarea></div>
       <div class="full"><label class="label">О сервере (блок «Почему мы»)</label><textarea class="textarea" id="c_about">${esc(c.about)}</textarea></div>
-      <div><label class="label">IP сервера</label><input class="input" id="c_ip" value="${esc(c.ip)}"></div>
+      <div class="full"><label class="label">IP сервера (для входа игроков)</label><input class="input" id="c_ip" value="${esc(c.ip)}" placeholder="play.eternitysmp.ru"></div>
       <div><label class="label">&nbsp;</label><button class="mc-btn block" type="submit">💾 Сохранить тексты</button></div>
       <div class="full"><label class="label">Правила (по одному пункту на строку)</label><textarea class="textarea" id="c_rules" style="min-height:200px">${esc(c.rules.join('\n'))}</textarea></div>
     </div>
@@ -2470,7 +2470,13 @@ document.addEventListener('submit', async e => {
     if ($('#c_logoUrl').value.trim()) c.images.logo = $('#c_logoUrl').value.trim();
     if ($('#c_bannerUrl').value.trim()) c.images.banner = $('#c_bannerUrl').value.trim();
     saveDB();
-    toast('💾 Контент сохранён');
+    // Синхронизируем IP и контент в плагин сервера
+    if (await syncCheck()){
+      await syncPost('/content', { content: c });
+      toast('💾 Контент и IP сохранены и синхронизированы с сервером');
+    } else {
+      toast('💾 Контент и IP сохранены (синхронизация с сервером недоступна)');
+    }
     render();
   }
   if (f.id === 'productForm'){
