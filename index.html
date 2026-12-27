@@ -1221,7 +1221,7 @@ async function syncPull(){
   render();
   return true;
 }
-async function syncRegister(nick, pass, about){ const r = await syncCall('/register', { nick, pass, about }); return r && r.ok; }
+async function syncRegister(nick, pass, about){ const r = await syncCall('/register', { nick, pass, about }); return r && r.ok ? (r.user || null) : null; }
 async function syncLogin(nick, pass){
   const r = await syncCall('/login', { nick, pass });
   if (!r || !r.ok) return { ok: false, error: (r && r.error) || 'Сервер недоступен' };
@@ -2797,12 +2797,13 @@ document.addEventListener('submit', async e => {
     if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)){ $('#regErr').textContent = 'Ник: 3–16 символов, только латиница, цифры и _'; return; }
     if (pass.length < 4){ $('#regErr').textContent = 'Пароль должен быть не короче 4 символов'; return; }
     if (DB.users.some(x => x.nick.toLowerCase() === nick.toLowerCase())){ $('#regErr').textContent = 'Такой ник уже занят'; return; }
-    let syncOk = true;
-    if (await syncCheck()) syncOk = await syncRegister(nick, pass, about);
-    const u = { id: uid(), nick, pass: hash(pass), role: 'user', status: 'pending', createdAt: Date.now(), about };
-    DB.users.push(u); saveDB();
+    let syncUser = null;
+    if (await syncCheck()) syncUser = await syncRegister(nick, pass, about);
+    const u = syncUser ? syncUser : { id: uid(), nick, pass: hash(pass), role: 'user', status: 'approved', createdAt: Date.now(), about };
+    if (!DB.users.some(x => x.id === u.id)) DB.users.push(u); else { const ex = DB.users.find(x => x.id === u.id); ex.status = 'approved'; }
+    saveDB();
     SID = u.id; localStorage.setItem(SES_KEY, SID);
-    toast(syncOk ? '🎉 Аккаунт создан и синхронизирован с сервером! Проходку одобрит администратор.' : '🎉 Аккаунт создан! Проходку одобрит администратор.', 'ok');
+    toast(syncUser ? '🎉 Аккаунт создан и синхронизирован с сервером! Вы можете сразу войти на сервер.' : '🎉 Аккаунт создан! Вы можете сразу войти на сервер.', 'ok');
     go('account'); render();
   }
   if (f.id === 'applyForm'){
