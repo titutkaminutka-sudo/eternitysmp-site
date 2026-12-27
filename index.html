@@ -425,6 +425,12 @@ footer{margin-top:60px;padding:40px 24px;text-align:center;border-top:1px solid 
   background:rgba(255,255,255,.08);color:var(--muted);font-size:.85rem;font-weight:600;transition:.2s}
 #broadcastBox .bc-close:hover{background:rgba(255,255,255,.14);color:var(--text)}
 
+/* Super broadcast */
+#broadcastOverlay.super{background:rgba(12,2,8,.85)}
+#broadcastOverlay.super #broadcastBox{border-color:rgba(255,215,80,.5);box-shadow:0 28px 80px rgba(0,0,0,.7),0 0 90px rgba(255,190,40,.35);background:linear-gradient(145deg,rgba(48,30,8,.97),rgba(20,12,4,.97))}
+#broadcastOverlay.super .bc-ico{font-size:56px}
+#broadcastOverlay.super .bc-title{color:var(--gold,#ffd54a);font-size:1.35rem;text-shadow:0 0 24px rgba(255,200,60,.5)}
+
 /* ---------- admin console ---------- */
 .con-panel{background:rgba(8,6,14,.7);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:24px}
 .con-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
@@ -2324,14 +2330,15 @@ window._closeVote = function(){
 
 
 /* ---------- broadcast ---------- */
-window._showBroadcast = function(msg){
+window._showBroadcast = function(msg, superMode){
   var ov = document.getElementById('broadcastOverlay');
   var el = document.getElementById('broadcastMsg');
   if (!ov || !el) return;
+  ov.classList.toggle('super', !!superMode);
   el.innerHTML = String(msg || '').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
   ov.classList.add('open');
   clearTimeout(window._bcTimer);
-  window._bcTimer = setTimeout(function(){ window._closeBroadcast(); }, 8000);
+  window._bcTimer = setTimeout(function(){ window._closeBroadcast(); }, superMode ? 12000 : 8000);
 };
 window._closeBroadcast = function(){
   var ov = document.getElementById('broadcastOverlay');
@@ -2373,7 +2380,8 @@ window._conFill = function(text){
 };
 window._conHelp = function(){
   window._conLog('<span class="log-cmd">≡ Список команд консоли:</span>', 'cmd');
-  window._conLog('/broadcast &lt;текст&gt; — показать сообщение на экране всем (с блюром)', 'out');
+  window._conLog('/broadcast &lt;текст&gt; — бродкаст всем: сообщение сохраняется и показывается один раз при входе', 'out');
+  window._conLog('/superbroadcast &lt;текст&gt; — супер-бродкаст: яркий, с золотым стилем, тоже один раз', 'out');
   window._conLog('/question &lt;текст&gt; — задать вопрос игрокам', 'q');
   window._conLog('/vote &lt;текст&gt; — создать голосование Да/Нет', 'vote');
   window._conLog('/votelist — список активных голосований', 'vote');
@@ -2403,7 +2411,22 @@ window._conHelp = function(){
 window._conBroadcast = function(text){
   if (!text){ window._conLog('<span class="log-err">Ошибка: /broadcast &lt;текст&gt;</span>'); return; }
   window._showBroadcast(text);
-  window._conLog('<span class="log-cmd">/broadcast</span> <span class="log-ok">→ сообщение отправлено на экран</span>', 'ok');
+  window._conLog('<span class="log-cmd">/broadcast</span> <span class="log-ok">→ сообщение отправлено на экран и сохранёно на сервере</span>', 'ok');
+  if (window.SYNC_ONLINE){
+    syncPost('/broadcast', { text: text }).then(function(){
+      window._conLog('<span class="log-out">✓ Бродкаст синхронизирован с сервером</span>', 'ok');
+    });
+  }
+};
+window._conSuperBroadcast = function(text){
+  if (!text){ window._conLog('<span class="log-err">Ошибка: /superbroadcast &lt;текст&gt;</span>'); return; }
+  window._showBroadcast(text, true);
+  window._conLog('<span class="log-cmd">/superbroadcast</span> <span class="log-ok">→ супер-бродкаст отправлен на экран и сохранён на сервере</span>', 'ok');
+  if (window.SYNC_ONLINE){
+    syncPost('/broadcast', { text: '★SUPER★ ' + text }).then(function(){
+      window._conLog('<span class="log-out">✓ Супер-бродкаст синхронизирован с сервером</span>', 'ok');
+    });
+  }
 };
 window._conQuestion = function(text){
   if (!text){ window._conLog('<span class="log-err">Ошибка: /question &lt;текст&gt;</span>'); return; }
@@ -2633,6 +2656,8 @@ function sendConsole(){
     window._conLog('<span class="log-out">Консоль очищенна.</span>');
   } else if (name === '/broadcast'){
     window._conBroadcast(rest);
+  } else if (name === '/superbroadcast'){
+    window._conSuperBroadcast(rest);
   } else if (name === '/question'){
     window._conQuestion(rest);
   } else if (name === '/vote'){
@@ -2886,8 +2911,25 @@ if (typeof fetch === 'function'){
         if (ok){ render(); }
       });
     }
+    // Загружаем ожидающий бродкаст — показываем один раз
+    window._loadBroadcast();
   });
 }
+window._loadBroadcast = function(){
+  if (!window.SYNC_ONLINE) return;
+  syncGet('/broadcast').then(function(bc){
+    if (!bc || !bc.ok || !bc.broadcast) return;
+    var seen = null;
+    try { seen = localStorage.getItem('eternitysmp_bc_seen'); } catch(e){}
+    var bcAt = bc.broadcast.at || 0;
+    if (seen && Number(seen) >= bcAt) return; // уже показан — не показываем повторно
+    var msg = bc.broadcast.text || '';
+    var superMode = /^★SUPER★/.test(msg);
+    if (superMode) msg = msg.replace(/^★SUPER★\s*/i, '');
+    window._showBroadcast(msg, superMode);
+    try { localStorage.setItem('eternitysmp_bc_seen', String(bcAt)); } catch(e){}
+  });
+};
 </script>
 <footer class="site-footer">
   <div class="footer-inner">
