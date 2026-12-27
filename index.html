@@ -1839,13 +1839,22 @@ const actions = {
     if (a){ a.status = 'approved'; const u = DB.users.find(x => x.nick === a.nick); if (u) u.status = 'approved'; saveDB(); toast('✅ Заявка одобрена', 'ok'); render(); }
   },
   'app-reject': (el, id) => { const a = DB.apps.find(x => x.id === id); if (a){ a.status = 'rejected'; saveDB(); toast('❌ Заявка отклонена'); render(); } },
-  'user-role': (el, id) => {
+  'user-role': async (el, id) => {
     const u = DB.users.find(x => x.id === id);
     if (!u) return;
     const admins = DB.users.filter(x => x.role === 'admin').length;
     if (u.role === 'admin' && admins <= 1){ toast('Нельзя снять последнего админа', 'err'); return; }
-    u.role = u.role === 'admin' ? 'user' : 'admin';
-    saveDB(); toast('Роль изменена: ' + u.nick + ' → ' + (u.role === 'admin' ? 'админ' : 'игрок'), 'ok'); render();
+    const newRole = u.role === 'admin' ? 'user' : 'admin';
+    u.role = newRole;
+    saveDB();
+    // Синхронизируем роль с плагином
+    if (await syncCheck()){
+      await syncCall('/user-role', { nick: u.nick, role: newRole });
+      toast('Роль изменена: ' + u.nick + ' → ' + (newRole === 'admin' ? 'админ' : 'игрок') + ' (синхронизировано)', 'ok');
+    } else {
+      toast('Роль изменена: ' + u.nick + ' → ' + (newRole === 'admin' ? 'админ' : 'игрок') + ' (синхронизация не нужна)', 'ok');
+    }
+    render();
   },
   'user-del': (el, id) => {
     if (id === SID){ toast('Нельзя удалить себя', 'err'); return; }
