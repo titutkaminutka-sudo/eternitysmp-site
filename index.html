@@ -881,19 +881,19 @@ function saveDB(d){
 }
 let DB = loadDB();
 function ensureAdmin(){
-  // Если админ существует — обновляем его на текущие настройки (ник/пароль)
-  const adm = DB.users.find(u => u.role === 'admin');
+  // Ищем именно главного админа по нику, не трогая других админов
+  const adm = DB.users.find(u => u.nick === ADMIN_NICK);
   if (adm){
-    if (adm.nick !== ADMIN_NICK || adm.pass !== hash(ADMIN_PASS)){
-      adm.nick = ADMIN_NICK;
+    if (adm.pass !== hash(ADMIN_PASS)){
       adm.pass = hash(ADMIN_PASS);
-      adm.role = 'admin';
-      adm.status = 'approved';
-      adm.about = adm.about || 'Администратор';
-      saveDB();
     }
+    adm.role = 'admin';
+    adm.status = 'approved';
+    if (!adm.about) adm.about = 'Главный администратор сервера';
+    saveDB();
   } else {
-    DB.users.push({ id: uid(), nick: ADMIN_NICK, pass: hash(ADMIN_PASS), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Администратор' });
+    // Если главного админа нет — создаём
+    DB.users.push({ id: uid(), nick: ADMIN_NICK, pass: hash(ADMIN_PASS), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Главный администратор сервера' });
     saveDB();
   }
 }
@@ -944,7 +944,28 @@ async function syncPull(){
   const data = await syncGet('/data', 3000);
   if (!data || !data.ok) return false;
   if (data.content) DB.content = data.content;
-  if (Array.isArray(data.users)) DB.users = data.users;
+  // Merge users by ID — не затираем локальные админ-роли данными с плагина
+  if (Array.isArray(data.users)){
+    const merged = [];
+    const serverById = {};
+    data.users.forEach(s => { serverById[s.id] = s; });
+    DB.users.forEach(local => {
+      const srv = serverById[local.id];
+      if (srv){
+        // Сохраняем локальную админ-роль, если она выше
+        if (local.role === 'admin' && srv.role !== 'admin'){
+          srv.role = 'admin';
+        }
+        merged.push(srv);
+        delete serverById[local.id];
+      } else {
+        merged.push(local);
+      }
+    });
+    // Добавляем новых пользователей с сервера
+    Object.values(serverById).forEach(s => merged.push(s));
+    DB.users = merged;
+  }
   if (Array.isArray(data.apps)) DB.apps = data.apps;
   if (Array.isArray(data.donations)) DB.donations = data.donations;
   if (Array.isArray(data.orders)) DB.orders = data.orders;
@@ -2475,7 +2496,13 @@ document.addEventListener('submit', async e => {
       if (!res.ok){ $('#loginErr').textContent = res.error; return; }
       u = res.user;
       const local = DB.users.find(x => x.nick === nick);
-      if (local){ Object.assign(local, res.user); } else { DB.users.push(res.user); }
+      if (local){
+        // Сохраняем локальную админ-роль, если она выше чем с сервера
+        if (local.role === 'admin' && res.user.role !== 'admin'){
+          res.user.role = 'admin';
+        }
+        Object.assign(local, res.user);
+      } else { DB.users.push(res.user); }
       saveDB();
     } else if (!u || u.pass !== hash(pass)){ $('#loginErr').textContent = 'Неверный ник или пароль'; return; }
     if (u.status === 'banned'){ $('#loginErr').textContent = 'Этот аккаунт заблокирован'; return; }
