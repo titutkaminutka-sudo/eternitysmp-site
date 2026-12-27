@@ -901,6 +901,10 @@ body{
 .sync-spin{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ===== Shop price ===== */
+.shop-price{font-size:1.15rem;font-weight:900;color:var(--gold,#ffd54a);text-shadow:0 0 18px rgba(255,200,60,.45);letter-spacing:.02em}
+.card .mc-btn.sm{margin-top:4px;width:100%;justify-content:center}
+
 /* ===== END PRO-TIER upgrades =====
 /* Защита от нативной отправки форм (sendBeacon ошибка в file://) */
 form{onsubmit:return false}
@@ -1271,10 +1275,27 @@ function announceHtml(){
 
 
 function vShop(){
-  return `<section class="section"><div class="wrap" style="max-width:680px;text-align:center">
+  const items = (DB.products || []).slice().reverse();
+  if (!items.length){
+    return `<section class="section"><div class="wrap" style="max-width:680px;text-align:center">
+      <h2 class="section-title">Магазин</h2>
+      <div class="panel reveal" style="margin-top:36px">
+        <p class="muted" style="text-align:center;font-size:1.05rem">В магазине пока ничего нет.</p>
+      </div>
+    </div></section>`;
+  }
+  return `<section class="section"><div class="wrap">
     <h2 class="section-title">Магазин</h2>
-    <div class="panel reveal" style="margin-top:36px">
-      <p class="muted" style="text-align:center;font-size:1.05rem">В магазине пока ничего нет.</p>
+    <p class="section-sub">Донат-предметы: закажи — и администрация выдаст их на сервере.</p>
+    <div class="grid c3" style="margin-top:36px">
+      ${items.map(p => `
+        <div class="card reveal" style="display:flex;flex-direction:column;gap:10px">
+          <div class="ico" style="font-size:40px">${esc(p.icon || '🎁')}</div>
+          <h3 style="font-size:1.05rem">${esc(p.name)}</h3>
+          ${p.desc ? `<p class="muted small" style="flex:1">${esc(p.desc)}</p>` : '<div style="flex:1"></div>'}
+          <div class="shop-price">💰 ${p.price} ₽</div>
+          <button class="mc-btn primary sm ripple-wrap" data-act="add-cart" data-id="${p.id}">В корзину</button>
+        </div>`).join('')}
     </div>
   </div></section>`;
 }
