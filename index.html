@@ -2933,7 +2933,7 @@ document.addEventListener('submit', async e => {
     saveDB();
     let syncOk = true;
     if (await syncCheck()) syncOk = await syncDonate(nick, amount, method, message);
-    toast(syncOk ? 'Донат добавлен и зарегистрирован на сервере' : 'Донат добавлен и ждёт подтверждения', 'ok');
+    toast('💌 Донат отправлен на проверку админу. Ожидайте подтверждения в течение 30 минут.', 'ok');
     render();
   }
   if (f.id === 'contentForm'){
