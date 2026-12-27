@@ -1,0 +1,7 @@
+# Файлы не для публикации
+eternity-plugin/
+assets/
+icons/
+Unselected files/
+uploads/
+*.log
