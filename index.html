@@ -1213,9 +1213,10 @@ async function syncGet(path, timeoutMs){
 }
 async function syncCheck(){
   const now = Date.now();
-  if (now - SYNC_LAST_CHECK < 8000) return SYNC_ONLINE;
+  // Кэшируем только успешные проверки — при failure перепроверяем сразу
+  if (SYNC_ONLINE && (now - SYNC_LAST_CHECK < 8000)) return SYNC_ONLINE;
   SYNC_LAST_CHECK = now;
-  const st = await syncGet('/status', 1500);
+  const st = await syncGet('/status', 2500);
   SYNC_ONLINE = !!(st && st.ok);
   if (SYNC_ONLINE) SYNC_STATUS = st;
   return SYNC_ONLINE;
@@ -2320,17 +2321,17 @@ const actions = {
   'product-cancel': () => { editingProduct = null; render(); },
   'don-confirm': (el, id) => { const d = (DB.donations||[]).find(x => x.id === id); if (d){ d.status = 'confirmed'; saveDB(); toast('✅ Донат подтверждён', 'ok'); render(); } },
   'don-del': (el, id) => { DB.donations = (DB.donations||[]).filter(x => x.id !== id); saveDB(); toast('Донат удалён'); render(); },
-  'admin-pass': () => {
+  'admin-pass': async () => {
     const me = me();
     if (!me || me.role !== 'admin'){ toast('Нет доступа', 'err'); return; }
     const v = $('#newPass').value.trim();
     if (v.length < 4){ toast('Пароль слишком короткий', 'err'); return; }
     me.pass = hash(v); saveDB();
-    if (window.SYNC_ONLINE && me.nick){ syncCall('/user-pass', { nick: me.nick, pass: v }).catch(function(){}); }
+    if (me.nick && await syncCheck()){ syncCall('/user-pass', { nick: me.nick, pass: v }).catch(function(){}); }
     $('#newPass').value = '';
     toast('Пароль администратора изменён', 'ok');
   },
-  'change-pass': () => {
+  'change-pass': async () => {
     const me = me();
     if (!me){ toast('Не вошедший', 'err'); return; }
     const oldV = $('#chOldPass').value, newV = $('#chNewPass').value.trim();
@@ -2338,7 +2339,7 @@ const actions = {
     if (me.pass !== hash(oldV)){ errEl.textContent = 'Старый пароль неверный'; return; }
     if (newV.length < 4){ errEl.textContent = 'Новый пароль должен быть не короче 4 символов'; return; }
     me.pass = hash(newV); saveDB();
-    if (window.SYNC_ONLINE && me.nick){ syncCall('/user-pass', { nick: me.nick, pass: newV }).catch(function(){}); }
+    if (me.nick && await syncCheck()){ syncCall('/user-pass', { nick: me.nick, pass: newV }).catch(function(){}); }
     $('#chOldPass').value = ''; $('#chNewPass').value = '';
     errEl.textContent = '';
     toast('✅ Пароль успешно изменён', 'ok');
@@ -2353,7 +2354,7 @@ const actions = {
     if (DB.users.some(x => x.nick.toLowerCase() === newNick.toLowerCase() && x.id !== me.id)){ errEl.textContent = 'Такой ник уже занят'; return; }
     const oldNick = me.nick;
     me.nick = newNick; saveDB();
-    if (window.SYNC_ONLINE){ await syncNick(oldNick, newNick); }
+    if (await syncCheck()){ await syncNick(oldNick, newNick); }
     $('#chNick').value = ''; errEl.textContent = '';
     toast('✅ Ник изменен: ' + oldNick + ' → ' + newNick, 'ok');
     render();
@@ -2361,19 +2362,19 @@ const actions = {
   'wl-add': async () => {
     const nick = $('#wlNick').value.trim();
     if (!nick){ toast('Укажи ник', 'err'); return; }
-    if (window.SYNC_ONLINE){ await syncWhitelist('add', nick); }
+    if (await syncCheck()){ await syncWhitelist('add', nick); }
     toast('✅ Добавлен в whitelist: ' + nick, 'ok');
     _wlRefresh();
   },
   'wl-remove': async () => {
     const nick = $('#wlNick').value.trim();
     if (!nick){ toast('Укажи ник', 'err'); return; }
-    if (window.SYNC_ONLINE){ await syncWhitelist('remove', nick); }
+    if (await syncCheck()){ await syncWhitelist('remove', nick); }
     toast('Убран из whitelist: ' + nick, 'ok');
     _wlRefresh();
   },
   'wl-toggle': async () => {
-    if (window.SYNC_ONLINE){ await syncWhitelist('toggle', ''); }
+    if (await syncCheck()){ await syncWhitelist('toggle', ''); }
     _wlRefresh();
   },
   'wl-list': async () => {
@@ -2956,7 +2957,7 @@ function sendConsole(){
 /* история команд и whitelist-команда */
 window._conHistory = [];
 window._conHIdx = 0;
-window._conWl = function(rest){
+window._conWl = async function(rest){
   if (!rest){
     window._conLog('<span class="log-cmd">/wl</span> <span class="log-out">— управление whitelist. Команды: /wl list | /wl on | /wl off | /wl add &lt;ник&gt; | /wl remove &lt;ник&gt;</span>', 'cmd');
     return;
@@ -2965,7 +2966,7 @@ window._conWl = function(rest){
   var sub = parts[0].toLowerCase();
   var arg = rest.slice(sub.length).trim();
   if (sub === 'list'){
-    if (window.SYNC_ONLINE){
+    if (await syncCheck()){
       syncCall('/whitelist', { action: 'list' }).then(function(r){
         if (r && r.ok && r.list && r.list.length){
           window._conLog('<span class="log-cmd">/wl list</span>', 'cmd');
@@ -2981,7 +2982,7 @@ window._conWl = function(rest){
       wl.forEach(function(n){ window._conLog('  ◆ ' + esc(n), 'out'); });
     }
   } else if (sub === 'on'){
-    if (window.SYNC_ONLINE){
+    if (await syncCheck()){
       syncCall('/whitelist', { action: 'toggle', nick: '' }).then(function(r){
         if (r && r.ok){
           window._conLog('<span class="log-cmd">/wl on</span> <span class="log-ok">Whitelist ' + (r.enabled ? 'включён' : 'оставлен выключенным') + '</span>', 'ok');
@@ -2991,7 +2992,7 @@ window._conWl = function(rest){
       });
     } else { window._conLog('<span class="log-warn">Плагин недоступен.</span>', 'warn'); }
   } else if (sub === 'off'){
-    if (window.SYNC_ONLINE){
+    if (await syncCheck()){
       syncCall('/whitelist', { action: 'toggle', nick: '' }).then(function(r){
         if (r && r.ok){
           window._conLog('<span class="log-cmd">/wl off</span> <span class="log-ok">Whitelist ' + (!r.enabled ? 'выключен' : 'оставлен включённым') + '</span>', 'ok');
@@ -3000,7 +3001,7 @@ window._conWl = function(rest){
     } else { window._conLog('<span class="log-warn">Плагин недоступен.</span>', 'warn'); }
   } else if (sub === 'add'){
     if (!arg){ window._conLog('<span class="log-err">Укажи ник: /wl add &lt;ник&gt;</span>', 'err'); return; }
-    if (window.SYNC_ONLINE){
+    if (await syncCheck()){
       syncCall('/whitelist', { action: 'add', nick: arg }).then(function(r){
         if (r && r.ok){ window._conLog('<span class="log-cmd">/wl add</span> <span class="log-ok">' + esc(arg) + ' добавлен в whitelist</span>', 'ok'); }
         else { window._conLog('<span class="log-err">Не удалось добавить.</span>', 'err'); }
@@ -3013,7 +3014,7 @@ window._conWl = function(rest){
     }
   } else if (sub === 'remove'){
     if (!arg){ window._conLog('<span class="log-err">Укажи ник: /wl remove &lt;ник&gt;</span>', 'err'); return; }
-    if (window.SYNC_ONLINE){
+    if (await syncCheck()){
       syncCall('/whitelist', { action: 'remove', nick: arg }).then(function(r){
         if (r && r.ok){ window._conLog('<span class="log-cmd">/wl remove</span> <span class="log-ok">' + esc(arg) + ' убран из whitelist</span>', 'ok'); }
       });
