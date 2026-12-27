@@ -855,7 +855,18 @@ function saveDB(d){
 }
 let DB = loadDB();
 function ensureAdmin(){
-  if (!DB.users.some(u => u.role === 'admin')){
+  // Если админ существует — обновляем его на текущие настройки (ник/пароль)
+  const adm = DB.users.find(u => u.role === 'admin');
+  if (adm){
+    if (adm.nick !== ADMIN_NICK || adm.pass !== hash(ADMIN_PASS)){
+      adm.nick = ADMIN_NICK;
+      adm.pass = hash(ADMIN_PASS);
+      adm.role = 'admin';
+      adm.status = 'approved';
+      adm.about = adm.about || 'Администратор';
+      saveDB();
+    }
+  } else {
     DB.users.push({ id: uid(), nick: ADMIN_NICK, pass: hash(ADMIN_PASS), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Администратор' });
     saveDB();
   }
