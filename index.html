@@ -1081,7 +1081,7 @@ ensureAdmin();
 
 /* ============ синхронизация с плагином (тихо, без визуала) ============ */
 const SYNC_URL = (() => {
-  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'http://d3.rionix.cloud:8777'; }
+  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'http://d3.rionix.cloud:25157'; }
   catch (e) { return 'http://127.0.0.1:8777'; }
 })();
 let SYNC_ONLINE = false;
