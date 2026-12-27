@@ -332,10 +332,17 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:.2px}
 .stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
 
 /* ---------- админка ---------- */
-.adm-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
-.adm-nav .tab{font-size:13px;padding:9px 16px}
+.adm-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;padding:6px;background:rgba(10,8,18,.5);border:1px solid var(--line2);border-radius:16px;width:fit-content}
+.adm-nav .tab{font-size:13px;padding:10px 18px;border-radius:11px;border:none;cursor:pointer;background:transparent;color:var(--muted);font-weight:700;font-family:inherit;transition:.2s}
+.adm-nav .tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.adm-nav .tab.active{background:linear-gradient(135deg,rgba(255,93,138,.2),rgba(168,85,247,.2));color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,93,138,.3)}
 .admin-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:16px;background:rgba(13,10,24,.7)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(145deg,rgba(13,10,24,.8),rgba(18,14,28,.8));box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.table-wrap table{width:100%;border-collapse:collapse}
+.table-wrap th{padding:12px 16px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;color:var(--pink-soft);font-weight:800;border-bottom:1px solid var(--line);white-space:nowrap}
+.table-wrap td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.85rem}
+.table-wrap tr:last-child td{border-bottom:none}
+.table-wrap tr:hover td{background:rgba(255,93,138,.04)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;padding:12px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--line2);background:rgba(255,45,120,.06)}
 td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
@@ -389,11 +396,12 @@ footer{margin-top:60px;padding:40px 24px;text-align:center;border-top:1px solid 
 
 /* ---------- дашборд ---------- */
 .dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
-.dstat{padding:18px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(255,45,120,.07),rgba(168,85,247,.09));transition:.3s}
-.dstat:hover{transform:translateY(-3px);border-color:rgba(255,92,138,.45)}
-.dstat .ico{font-size:26px;margin-bottom:8px}
-.dstat .v{font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1}
-.dstat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-top:6px}
+.dstat{padding:20px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(145deg,rgba(255,45,120,.08),rgba(168,85,247,.1));transition:.3s;position:relative;overflow:hidden}
+.dstat::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,#ff5c8a,#a855f7);border-radius:4px 0 0 4px;opacity:.7}
+.dstat:hover{transform:translateY(-3px);border-color:rgba(255,92,138,.5);box-shadow:0 12px 30px rgba(255,45,120,.15)}
+.dstat .ico{font-size:28px;margin-bottom:10px;filter:drop-shadow(0 2px 8px rgba(255,45,120,.3))}
+.dstat .v{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1;background:linear-gradient(135deg,#ff5c8a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dstat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-top:6px;font-weight:600}
 .chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding:18px 16px 6px;border:1px solid var(--line2);border-radius:18px;background:rgba(13,10,24,.72);margin-bottom:22px}
 .chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
 .chart-bar{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#ff5c8a,#a855f7);transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:4px;box-shadow:0 0 18px rgba(255,45,120,.25)}
@@ -471,34 +479,44 @@ footer{margin-top:60px;padding:40px 24px;text-align:center;border-top:1px solid 
 #authBox{position:relative}
 
 
-/* ---------- admin console ---------- */
-.con-panel{background:rgba(8,6,14,.7);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:24px}
-.con-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
-  background:rgba(255,93,138,.08);border-bottom:1px solid var(--line)}
-.con-head h3{margin:0;font-size:.9rem;color:var(--pink-soft);display:flex;align-items:center;gap:8px}
+/* ---------- admin console (улучшенная) ---------- */
+.con-panel{background:linear-gradient(145deg,rgba(8,6,14,.85),rgba(14,10,24,.85));border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:24px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.con-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;
+  background:linear-gradient(90deg,rgba(255,93,138,.12),rgba(168,85,247,.12));border-bottom:1px solid var(--line)}
+.con-head h3{margin:0;font-size:.95rem;color:var(--pink-soft);display:flex;align-items:center;gap:8px;font-weight:800}
+.con-head .con-badge{font-size:.72rem;color:var(--muted);font-family:'Courier New',monospace;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
 .con-cmds{display:flex;gap:6px;flex-wrap:wrap}
-.con-cmd{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);
-  color:var(--muted);font-size:.72rem;font-family:'Courier New',monospace;cursor:pointer;transition:.2s}
-.con-cmd:hover{border-color:rgba(255,93,138,.3);color:var(--text)}
-.con-log{height:280px;overflow-y:auto;padding:14px 20px;font-family:'Courier New',monospace;font-size:.82rem;
-  line-height:1.6;background:rgba(0,0,0,.25)}
-.con-log .log-line{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.con-cmd{padding:5px 11px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:.74rem;font-family:'Courier New',monospace;cursor:pointer;transition:.2s;font-weight:600}
+.con-cmd:hover{border-color:rgba(255,93,138,.4);color:var(--text);background:rgba(255,93,138,.08);transform:translateY(-1px)}
+.con-log{height:340px;overflow-y:auto;padding:16px 22px;font-family:'Courier New',monospace;font-size:.84rem;
+  line-height:1.7;background:rgba(0,0,0,.35);scroll-behavior:smooth}
+.con-log .log-line{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);animation:logIn .2s ease}
+@keyframes logIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
 .con-log .log-cmd{color:var(--pink-soft);font-weight:700}
 .con-log .log-out{color:var(--text)}
 .con-log .log-err{color:#fda4af}
 .con-log .log-ok{color:#86efac}
 .con-log .log-q{color:#fcd34d}
 .con-log .log-vote{color:#7dd3fc}
-.con-log::-webkit-scrollbar{width:6px}
-.con-log::-webkit-scrollbar-track{background:transparent}
-.con-log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
-.con-input-row{display:flex;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:rgba(0,0,0,.15)}
-.con-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);
-  border-radius:10px;padding:8px 14px;color:var(--text);font-size:.85rem;font-family:'Courier New',monospace;outline:none;transition:.2s}
-.con-input:focus{border-color:rgba(255,93,138,.4);box-shadow:0 0 0 3px rgba(255,93,138,.1)}
-.con-send{padding:8px 18px;border-radius:10px;border:none;cursor:pointer;
-  background:linear-gradient(135deg,#ff5d8a,#8a55f7);color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap}
-.con-send:hover{opacity:.85}
+.con-log .log-sys{color:#a78bfa;font-style:italic}
+.con-log .log-warn{color:#fbbf24}
+.con-log::-webkit-scrollbar{width:7px}
+.con-log::-webkit-scrollbar-track{background:rgba(0,0,0,.2)}
+.con-log::-webkit-scrollbar-thumb{background:rgba(255,93,138,.25);border-radius:3px}
+.con-log::-webkit-scrollbar-thumb:hover{background:rgba(255,93,138,.4)}
+.con-input-row{display:flex;gap:10px;align-items:center;padding:14px 22px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.con-input-row::before{content:'>';color:var(--pink-soft);font-family:'Courier New',monospace;font-weight:700;font-size:1rem;margin-right:-4px}
+.con-input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:11px;padding:10px 16px;color:var(--text);font-size:.88rem;font-family:'Courier New',monospace;outline:none;transition:.2s}
+.con-input:focus{border-color:rgba(255,93,138,.5);box-shadow:0 0 0 3px rgba(255,93,138,.1);background:rgba(255,255,255,.07)}
+.con-input::placeholder{color:rgba(180,170,200,.3)}
+.con-send{padding:10px 22px;border-radius:11px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#ff5d8a,#8a55f7);color:#fff;font-size:.85rem;font-weight:800;white-space:nowrap;font-family:inherit;transition:.2s;box-shadow:0 4px 16px rgba(255,93,138,.3)}
+.con-send:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,93,138,.4)}
+.con-send:active{transform:translateY(0)}
+.con-hint{font-size:.72rem;color:var(--muted);text-align:center;padding:6px 0 0;font-family:'Courier New',monospace}
+.con-hint kbd{background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;font-size:.7rem;font-family:'Courier New',monospace}
 /* voting widget */
 .vote-box{margin-top:10px;padding:12px;background:rgba(125,211,252,.06);border:1px solid rgba(125,211,252,.2);border-radius:10px}
 .vote-q{font-weight:700;color:#fcd34d;margin-bottom:8px}
@@ -1093,6 +1111,8 @@ function seedDB(){
     apps: [],
     orders: [],
     donations: [],
+    whitelist: [],
+    whitelistEnabled: false,
     clans: [],
     news: [],
     faq: [
@@ -1131,6 +1151,8 @@ function loadDB(){
     const d = JSON.parse(raw);
     if (!d.content || !d.users) throw 0;
     if (!Array.isArray(d.donations)) d.donations = [];
+    if (!Array.isArray(d.whitelist)) d.whitelist = [];
+    if (typeof d.whitelistEnabled !== 'boolean') d.whitelistEnabled = false;
     return d;
   }catch(e){ const d = seedDB(); saveDB(d); return d; }
 }
@@ -1284,6 +1306,8 @@ async function syncPull(){
   if (Array.isArray(data.donations)) DB.donations = mergeArray(DB.donations, data.donations, 'id');
   if (Array.isArray(data.orders)) DB.orders = mergeArray(DB.orders, data.orders, 'id');
   if (Array.isArray(data.products)) DB.products = mergeArray(DB.products, data.products, 'id');
+  if (Array.isArray(data.whitelist)) DB.whitelist = data.whitelist;
+  if (typeof data.whitelistEnabled === 'boolean') DB.whitelistEnabled = data.whitelistEnabled;
 
   if (SYNC_STATUS.ip && !DB.content.ip) DB.content.ip = SYNC_STATUS.ip;
   saveDB();
@@ -1298,7 +1322,9 @@ async function syncLogin(nick, pass){
   return { ok: true, user: r.user };
 }
 async function syncApply(nick, age, about, reason){ const r = await syncCall('/app', { nick, age, about, reason }); return r && r.ok; }
-async function syncDonate(nick, amount, method, message){ const r = await syncCall('/donate', { nick, amount, method, message }); return r && r.ok; }
+async function syncDonate(nick, amount, method, message, phone){ const r = await syncCall('/donate', { nick, amount, method, message, phone }); return r && r.ok; }
+async function syncNick(oldNick, newNick){ const r = await syncCall('/nick', { oldNick, newNick }); return r && r.ok; }
+async function syncWhitelist(action, nick){ const r = await syncCall('/whitelist', { action, nick }); return r && r.ok; }
 
 /* ============ общие куски ============ */
 function logoHtml(){
@@ -1546,7 +1572,7 @@ function vHome(){
 function donationsSection(){
   const ds = (DB.donations || []).slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
   if (!ds.length) return '';
-  const total = (DB.donations || []).reduce((s, d) => s + d.amount, 0);
+  const total = (DB.donations || []).reduce((s, d) => s + (Number(d.amount)||0), 0);
   return `<section class="section" style="padding-top:0"><div class="wrap">
     <h2 class="section-title">Поддержка игроков</h2>
     <p class="section-sub">Недавние донаты — ${total} ₽ на развитие сервера. Спасибо каждому!</p>
@@ -1554,7 +1580,7 @@ function donationsSection(){
       ${ds.map(d => `<div class="don-item">
         <div class="don-av">${esc(d.nick.slice(0, 1).toUpperCase())}</div>
         <div><div class="don-who">${esc(d.nick)}</div><div class="don-msg">${esc(d.message || d.method)}</div></div>
-        <div class="don-amt"><b>+${d.amount} ₽</b><span>${esc(d.method)}</span></div>
+        <div class="don-amt"><b>+${Number(d.amount)||0} ₽</b><span>${esc(d.phone || d.method)}</span></div>
       </div>`).join('')}
     </div>
   </div></section>`;
@@ -1694,6 +1720,24 @@ function vAccount(){
       <h3 style="margin-bottom:12px">💳 Мои заказы</h3>
       ${orders.map(o => `<div class="kv"><b>Заказ #${o.id.slice(-5)} · ${fmtDate(o.createdAt)}</b><span>${o.total} ₽</span></div>`).join('')}
     </div>` : ''}
+    <div class="panel" style="margin-top:22px">
+      <h3 style="margin-bottom:14px">✍️ Смена ника</h3>
+      <div class="admin-grid">
+        <div><label class="label">Новый ник (3–16 символов: латиница, цифры, _)</label><input class="input" id="chNick" placeholder="новый ник"></div>
+      </div>
+      <div class="form-err" id="chNickErr"></div>
+      <button class="mc-btn" type="button" style="margin-top:14px" data-act="change-nick">✍️ Сменить ник</button>
+    </div>
+    <div class="panel" style="margin-top:22px">
+      <h3 style="margin-bottom:14px">🔒 Смена пароля</h3>
+      <div class="admin-grid">
+        <div><label class="label">Старый пароль</label><input class="input" id="chOldPass" type="password" placeholder="текущий пароль"></div>
+        <div><label class="label">Новый пароль</label><input class="input" id="chNewPass" type="password" placeholder="минимум 4 символа"></div>
+      </div>
+      <div class="form-err" id="chErr"></div>
+      <button class="mc-btn" type="button" style="margin-top:14px" data-act="change-pass">💾 Сменить пароль</button>
+      <p class="form-hint">Пароль может менять только сам владелец аккаунта.</p>
+    </div>
   </div></section>`;
 }
 
@@ -1728,17 +1772,23 @@ function vAdmin(){
       <h3>⌘ Консоль администратора</h3>
       <div class="con-cmds">
         <span class="con-cmd" onclick="window._conFill('/broadcast ')">/broadcast</span>
+        <span class="con-cmd" onclick="window._conFill('/superbroadcast ')">/superbroadcast</span>
         <span class="con-cmd" onclick="window._conFill('/question ')">/question</span>
         <span class="con-cmd" onclick="window._conFill('/vote ')">/vote</span>
-        <span class="con-cmd" onclick="window._conFill('/clear ')">/clear</span>
-        <span class="con-cmd" onclick="window._conFill('/help ')">/help</span>
+        <span class="con-cmd" onclick="window._conFill('/ban ')">/ban</span>
+        <span class="con-cmd" onclick="window._conFill('/approve ')">/approve</span>
+        <span class="con-cmd" onclick="window._conFill('/wl ')">/wl</span>
+        <span class="con-cmd" onclick="window._conFill('/stats')">/stats</span>
+        <span class="con-cmd" onclick="window._conFill('/clear')">/clear</span>
+        <span class="con-cmd" onclick="window._conFill('/help')">/help</span>
       </div>
     </div>
     <div class="con-log" id="conLog"></div>
     <div class="con-input-row">
-      <input id="consoleInput" class="con-input" placeholder="Введите команду (например: /broadcast Сервер restart в 18:00)" autocomplete="off">
+      <input id="consoleInput" class="con-input" placeholder="Введите команду (например: /broadcast Сервер restart в 18:00)" autocomplete="off" spellcheck="false">
       <button id="consoleSend" class="con-send">Выполнить</button>
     </div>
+    <div class="con-hint"><kbd>↑</kbd><kbd>↓</kbd> история команд · <kbd>Tab</kbd> автодополнение · <kbd>Enter</kbd> выполнение</div>
   </div>
 
   </div></section>`;
@@ -1748,7 +1798,7 @@ function admOverview(){
   const pendingUsers = DB.users.filter(x => x.status === 'pending').length;
   const newApps = DB.apps.filter(a => a.status === 'new').length;
   const income = DB.orders.reduce((s, o) => s + o.total, 0);
-  const donSum = (DB.donations || []).reduce((s, d) => s + d.amount, 0);
+  const donSum = (DB.donations || []).reduce((s, d) => s + (Number(d.amount)||0), 0);
   const days = [];
   for (let i = 6; i >= 0; i--){
     const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i);
@@ -1869,7 +1919,7 @@ function admShop(){
 
 function admDonations(){
   const list = (DB.donations || []).slice().sort((a, b) => b.createdAt - a.createdAt);
-  const total = list.reduce((s, d) => s + d.amount, 0);
+  const total = list.reduce((s, d) => s + (Number(d.amount) || 0), 0);
   const newCnt = list.filter(d => d.status === 'new').length;
   return `<div class="dash-stats">
     <div class="dstat"><div class="ico">◆</div><div class="v">${total} ₽</div><div class="k">Всего донатов</div></div>
@@ -1878,11 +1928,11 @@ function admDonations(){
   </div>
   <div class="panel">
     <h3 style="margin-bottom:14px">Все донаты (${list.length})</h3>
-    ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Ник</th><th>Сумма</th><th>Способ</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+    ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Ник</th><th>Сумма</th><th>Сбер / Способ</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
       ${list.map(d => `<tr>
         <td><b>${esc(d.nick)}</b></td>
-        <td style="color:var(--gold);font-weight:800">+${d.amount} ₽</td>
-        <td class="muted small">${esc(d.method)}</td>
+        <td style="color:var(--gold);font-weight:800">+${Number(d.amount)||0} ₽</td>
+        <td class="muted small">${esc(d.phone ? d.phone : d.method)}</td>
         <td class="muted small" style="max-width:220px">${esc(d.message || '—')}</td>
         <td class="muted small">${fmtDate(d.createdAt)}</td>
         <td>${d.status==='new'?'<span class="badge gold">новый</span>':'<span class="badge green">подтверждён</span>'}</td>
@@ -1896,6 +1946,7 @@ function admDonations(){
     <div class="admin-grid">
       <div><label class="label">Ник донора</label><input class="input" id="d_nick" required placeholder="ник донора"></div>
       <div><label class="label">Сумма (₽)</label><input class="input" id="d_amount" type="number" min="1" required placeholder="500"></div>
+      <div><label class="label">Номер Сбера (необязательно)</label><input class="input" id="d_phone" placeholder="+7XXXXXXXXXX"></div>
       <div><label class="label">Способ</label><input class="input" id="d_method" placeholder="Tinkoff / QIWI / Card"></div>
       <div><label class="label">Сообщение</label><input class="input" id="d_message" placeholder="Спасибо за сервер!"></div>
       <div class="full"><button class="mc-btn" type="submit">➕ Добавить</button></div>
@@ -1955,6 +2006,22 @@ function admSettings(){
       <input class="input" id="newPass" type="password" placeholder="Минимум 4 символа">
       <button class="mc-btn sm" style="margin-top:12px" data-act="admin-pass">💾 Сменить пароль</button>
       <p class="form-hint">Менять пароль может только вошедший админ. Не забудь новый пароль!</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:14px">🛡 Whitelist сервера</h3>
+      <div class="kv"><b>Статус</b><span id="wlStatus">—</span></div>
+      <div class="admin-grid" style="margin-top:14px">
+        <div><label class="label">Ник игрока</label><input class="input" id="wlNick" placeholder="ник"></div>
+        <div style="display:flex;align-items:flex-end;gap:8px">
+          <button class="mc-btn sm" type="button" data-act="wl-add">➕ Добавить</button>
+          <button class="mc-btn red sm" type="button" data-act="wl-remove">➖ Удалить</button>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="mc-btn sm" type="button" data-act="wl-toggle">Переключить whitelist</button>
+        <button class="mc-btn sm ghost" type="button" data-act="wl-list" style="margin-left:8px">Список</button>
+      </div>
+      <div id="wlList" style="margin-top:10px;font-size:.8rem;color:var(--muted);min-height:20px"></div>
     </div>
     <div class="panel">
       <h3 style="margin-bottom:14px">⚠️ Опасная зона</h3>
@@ -2167,6 +2234,7 @@ function render(){
   initReveals();
   initEffects();
   if (typeof _conInit === 'function') _conInit();
+  if (typeof _wlRefresh === 'function') _wlRefresh();
   window.scrollTo(0, 0);
 }
 function go(p){ location.hash = '#/' + p; }
@@ -2218,8 +2286,8 @@ const actions = {
     toast('💳 Заказ оформлен! Он появится у администрации.', 'ok');
     toggleCart(false);
   },
-  'user-approve': (el, id) => { const u = DB.users.find(x => x.id === id); if (u){ u.status = 'approved'; saveDB(); toast('✅ Проходка одобрена: ' + u.nick, 'ok'); render(); } },
-  'user-ban': (el, id) => { const u = DB.users.find(x => x.id === id); if (u){ u.status = 'banned'; saveDB(); toast('🔨 Забанен: ' + u.nick, 'err'); render(); } },
+  'user-approve': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'approved'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'approved' }); toast('✅ Проходка одобрена: ' + u.nick + ' (синхронизировано)', 'ok'); render(); },
+  'user-ban': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'banned'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'banned' }); toast('🔨 Забанен: ' + u.nick + ' (синхронизировано)', 'err'); render(); },
   'app-approve': (el, id) => {
     const a = DB.apps.find(x => x.id === id);
     if (a){ a.status = 'approved'; const u = DB.users.find(x => x.nick === a.nick); if (u) u.status = 'approved'; saveDB(); toast('✅ Заявка одобрена', 'ok'); render(); }
@@ -2253,12 +2321,68 @@ const actions = {
   'don-confirm': (el, id) => { const d = (DB.donations||[]).find(x => x.id === id); if (d){ d.status = 'confirmed'; saveDB(); toast('✅ Донат подтверждён', 'ok'); render(); } },
   'don-del': (el, id) => { DB.donations = (DB.donations||[]).filter(x => x.id !== id); saveDB(); toast('Донат удалён'); render(); },
   'admin-pass': () => {
+    const me = me();
+    if (!me || me.role !== 'admin'){ toast('Нет доступа', 'err'); return; }
     const v = $('#newPass').value.trim();
     if (v.length < 4){ toast('Пароль слишком короткий', 'err'); return; }
-    const admin = DB.users.find(x => x.role === 'admin');
-    if (admin){ admin.pass = hash(v); saveDB(); }
+    me.pass = hash(v); saveDB();
+    if (window.SYNC_ONLINE && me.nick){ syncCall('/user-pass', { nick: me.nick, pass: v }).catch(function(){}); }
     $('#newPass').value = '';
-    toast('Пароль администратора изменён');
+    toast('Пароль администратора изменён', 'ok');
+  },
+  'change-pass': () => {
+    const me = me();
+    if (!me){ toast('Не вошедший', 'err'); return; }
+    const oldV = $('#chOldPass').value, newV = $('#chNewPass').value.trim();
+    const errEl = $('#chErr');
+    if (me.pass !== hash(oldV)){ errEl.textContent = 'Старый пароль неверный'; return; }
+    if (newV.length < 4){ errEl.textContent = 'Новый пароль должен быть не короче 4 символов'; return; }
+    me.pass = hash(newV); saveDB();
+    if (window.SYNC_ONLINE && me.nick){ syncCall('/user-pass', { nick: me.nick, pass: newV }).catch(function(){}); }
+    $('#chOldPass').value = ''; $('#chNewPass').value = '';
+    errEl.textContent = '';
+    toast('✅ Пароль успешно изменён', 'ok');
+  },
+  'change-nick': async () => {
+    const me = me();
+    if (!me){ toast('Не вошедший', 'err'); return; }
+    const newNick = $('#chNick').value.trim();
+    const errEl = $('#chNickErr');
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(newNick)){ errEl.textContent = 'Ник: 3–16 символов, только латиница, цифры и _'; return; }
+    if (newNick === me.nick){ errEl.textContent = 'Ник не изменился'; return; }
+    if (DB.users.some(x => x.nick.toLowerCase() === newNick.toLowerCase() && x.id !== me.id)){ errEl.textContent = 'Такой ник уже занят'; return; }
+    const oldNick = me.nick;
+    me.nick = newNick; saveDB();
+    if (window.SYNC_ONLINE){ await syncNick(oldNick, newNick); }
+    $('#chNick').value = ''; errEl.textContent = '';
+    toast('✅ Ник изменен: ' + oldNick + ' → ' + newNick, 'ok');
+    render();
+  },
+  'wl-add': async () => {
+    const nick = $('#wlNick').value.trim();
+    if (!nick){ toast('Укажи ник', 'err'); return; }
+    if (window.SYNC_ONLINE){ await syncWhitelist('add', nick); }
+    toast('✅ Добавлен в whitelist: ' + nick, 'ok');
+    _wlRefresh();
+  },
+  'wl-remove': async () => {
+    const nick = $('#wlNick').value.trim();
+    if (!nick){ toast('Укажи ник', 'err'); return; }
+    if (window.SYNC_ONLINE){ await syncWhitelist('remove', nick); }
+    toast('Убран из whitelist: ' + nick, 'ok');
+    _wlRefresh();
+  },
+  'wl-toggle': async () => {
+    if (window.SYNC_ONLINE){ await syncWhitelist('toggle', ''); }
+    _wlRefresh();
+  },
+  'wl-list': async () => {
+    const r = await syncCall('/whitelist', { action: 'list' });
+    if (r && r.ok){
+      $('#wlList').textContent = (r.list && r.list.length) ? r.list.join(', ') : 'Список пуст';
+    } else {
+      $('#wlList').textContent = 'Не удалось получить список';
+    }
   },
   'admin-reset': () => {
     if (!confirm('Точно сбросить ВЕСЬ сайт? Все данные будут удалены.')) return;
@@ -2286,6 +2410,15 @@ const actions = {
   }
 };
 
+/* ---------- whitelist refresh ---------- */
+function _wlRefresh(){
+  const st = document.getElementById('wlStatus');
+  if (st) st.innerHTML = window.SYNC_ONLINE ? '<span class="badge green">Синхронизируется</span>' : '<span class="badge gold">Локально</span>';
+  const nickInput = document.getElementById('wlNick');
+  if (nickInput) nickInput.value = '';
+  const list = document.getElementById('wlList');
+  if (list) list.textContent = '';
+}
 
 /* ---------- vote overlay system ---------- */
 window._votes = {};
@@ -2508,6 +2641,7 @@ window._conHelp = function(){
   window._conLog('/rank &lt;ник&gt; &lt;ранг&gt; — изменить ранг игрока', 'out');
   window._conLog('/coins &lt;ник&gt; &lt;сумма&gt; — выдать/списать монеты', 'out');
   window._conLog('/notice &lt;текст&gt; — уведомление в тостах', 'out');
+  window._conLog('/wl &lt;list|on|off|add &lt;ник&gt;|remove &lt;ник&gt;&gt; — управление whitelist сервера', 'out');
   window._conLog('/rules — показать правила сервера', 'out');
   window._conLog('/about — информация о сайте и плагине', 'out');
 };
@@ -2639,9 +2773,9 @@ window._conOrders = function(){
 window._conDonates = function(){
   window._conLog('<span class="log-cmd">/donates</span>', 'out');
   if (!DB.donations || !DB.donations.length){ window._conLog('  Донатов нет.', 'out'); return; }
-  var total = DB.donations.reduce(function(s,d){return s+(d.amount||0);},0);
+  var total = DB.donations.reduce(function(s,d){return s+(Number(d.amount)||0);},0);
   DB.donations.forEach(function(d){
-    window._conLog('  ◆ ' + esc(d.nick) + ' — ' + d.amount + ' ₽ [' + esc(d.status) + ']', 'out');
+    window._conLog('  ◆ ' + esc(d.nick) + ' — ' + (Number(d.amount)||0) + ' ₽ [' + esc(d.status) + '] ' + esc(d.phone || d.method), 'out');
   });
   window._conLog('  Всего: ' + DB.donations.length + ' донатов, ' + total + ' ₽', 'ok');
 };
@@ -2654,7 +2788,7 @@ window._conProducts = function(){
   window._conLog('  Всего: ' + DB.products.length + ' товаров', 'ok');
 };
 window._conStats = function(){
-  var totalDon = (DB.donations||[]).reduce(function(s,d){return s+(d.amount||0);},0);
+  var totalDon = (DB.donations||[]).reduce(function(s,d){return s+(Number(d.amount)||0);},0);
   window._conLog('<span class="log-cmd">/stats</span>', 'out');
   window._conLog('  ● Пользователей: ' + DB.users.length, 'out');
   window._conLog('  ◆ Заявок: ' + (DB.apps||[]).length, 'out');
@@ -2749,6 +2883,12 @@ function sendConsole(){
   var cmd = input.value.trim();
   if (!cmd) return;
   input.value = '';
+  // Запоминаем в историю команд
+  if (window._conHistory.length === 0 || window._conHistory[window._conHistory.length - 1] !== cmd){
+    window._conHistory.push(cmd);
+    if (window._conHistory.length > 100) window._conHistory.shift();
+  }
+  window._conHIdx = window._conHistory.length;
   var parts = cmd.split(/\s+/);
   var name = parts[0].toLowerCase();
   var rest = cmd.slice(name.length).trim();
@@ -2803,6 +2943,8 @@ function sendConsole(){
     window._conCoins(rest);
   } else if (name === '/notice'){
     window._conNotice(rest);
+  } else if (name === '/wl'){
+    window._conWl(rest);
   } else if (name === '/rules'){
     window._conRules();
   } else if (name === '/about'){
@@ -2811,6 +2953,80 @@ function sendConsole(){
     window._conLog('<span class="log-err">Неизвестная команда: ' + esc(name) + '. Нажмите /help для списка.</span>');
   }
 }
+/* история команд и whitelist-команда */
+window._conHistory = [];
+window._conHIdx = 0;
+window._conWl = function(rest){
+  if (!rest){
+    window._conLog('<span class="log-cmd">/wl</span> <span class="log-out">— управление whitelist. Команды: /wl list | /wl on | /wl off | /wl add &lt;ник&gt; | /wl remove &lt;ник&gt;</span>', 'cmd');
+    return;
+  }
+  var parts = rest.split(/\s+/);
+  var sub = parts[0].toLowerCase();
+  var arg = rest.slice(sub.length).trim();
+  if (sub === 'list'){
+    if (window.SYNC_ONLINE){
+      syncCall('/whitelist', { action: 'list' }).then(function(r){
+        if (r && r.ok && r.list && r.list.length){
+          window._conLog('<span class="log-cmd">/wl list</span>', 'cmd');
+          r.list.forEach(function(n){ window._conLog('  ◆ ' + esc(n), 'out'); });
+          window._conLog('<span class="log-ok">Всего: ' + r.list.length + ' в whitelist</span>', 'ok');
+        } else {
+          window._conLog('<span class="log-out">Whitelist пуст или плагин недоступен.</span>', 'out');
+        }
+      });
+    } else {
+      window._conLog('<span class="log-warn">Плагин недоступен — whitelist локальный.</span>', 'warn');
+      var wl = DB.whitelist || [];
+      wl.forEach(function(n){ window._conLog('  ◆ ' + esc(n), 'out'); });
+    }
+  } else if (sub === 'on'){
+    if (window.SYNC_ONLINE){
+      syncCall('/whitelist', { action: 'toggle', nick: '' }).then(function(r){
+        if (r && r.ok){
+          window._conLog('<span class="log-cmd">/wl on</span> <span class="log-ok">Whitelist ' + (r.enabled ? 'включён' : 'оставлен выключенным') + '</span>', 'ok');
+        } else {
+          window._conLog('<span class="log-err">Не удалось изменить whitelist.</span>', 'err');
+        }
+      });
+    } else { window._conLog('<span class="log-warn">Плагин недоступен.</span>', 'warn'); }
+  } else if (sub === 'off'){
+    if (window.SYNC_ONLINE){
+      syncCall('/whitelist', { action: 'toggle', nick: '' }).then(function(r){
+        if (r && r.ok){
+          window._conLog('<span class="log-cmd">/wl off</span> <span class="log-ok">Whitelist ' + (!r.enabled ? 'выключен' : 'оставлен включённым') + '</span>', 'ok');
+        }
+      });
+    } else { window._conLog('<span class="log-warn">Плагин недоступен.</span>', 'warn'); }
+  } else if (sub === 'add'){
+    if (!arg){ window._conLog('<span class="log-err">Укажи ник: /wl add &lt;ник&gt;</span>', 'err'); return; }
+    if (window.SYNC_ONLINE){
+      syncCall('/whitelist', { action: 'add', nick: arg }).then(function(r){
+        if (r && r.ok){ window._conLog('<span class="log-cmd">/wl add</span> <span class="log-ok">' + esc(arg) + ' добавлен в whitelist</span>', 'ok'); }
+        else { window._conLog('<span class="log-err">Не удалось добавить.</span>', 'err'); }
+      });
+    } else {
+      if (!DB.whitelist) DB.whitelist = [];
+      if (!DB.whitelist.some(function(n){ return n.toLowerCase() === arg.toLowerCase(); })) DB.whitelist.push(arg);
+      saveDB();
+      window._conLog('<span class="log-cmd">/wl add</span> <span class="log-ok">' + esc(arg) + ' добавлен (локально)</span>', 'ok');
+    }
+  } else if (sub === 'remove'){
+    if (!arg){ window._conLog('<span class="log-err">Укажи ник: /wl remove &lt;ник&gt;</span>', 'err'); return; }
+    if (window.SYNC_ONLINE){
+      syncCall('/whitelist', { action: 'remove', nick: arg }).then(function(r){
+        if (r && r.ok){ window._conLog('<span class="log-cmd">/wl remove</span> <span class="log-ok">' + esc(arg) + ' убран из whitelist</span>', 'ok'); }
+      });
+    } else {
+      if (DB.whitelist) DB.whitelist = DB.whitelist.filter(function(n){ return n.toLowerCase() !== arg.toLowerCase(); });
+      saveDB();
+      window._conLog('<span class="log-cmd">/wl remove</span> <span class="log-ok">' + esc(arg) + ' убран (локально)</span>', 'ok');
+    }
+  } else {
+    window._conLog('<span class="log-err">Неизвестное действие: ' + esc(sub) + '. Используйте: list, on, off, add &lt;ник&gt;, remove &lt;ник&gt;</span>', 'err');
+  }
+};
+
 /* инициализация консоли при рендере админки */
 var _conInit = function(){
   var log = document.getElementById('conLog');
@@ -2821,9 +3037,49 @@ var _conInit = function(){
 };
 /* event delegation — работает при динамическом создании элементов консоли */
 document.addEventListener('keydown', function(e){
-  if (e.target && e.target.id === 'consoleInput' && e.key === 'Enter'){
-    e.preventDefault();
-    sendConsole();
+  if (e.target && e.target.id === 'consoleInput'){
+    // История команд: ArrowUp / ArrowDown
+    if (e.key === 'ArrowUp'){
+      e.preventDefault();
+      if (window._conHistory.length === 0) return;
+      if (window._conHIdx === undefined) window._conHIdx = window._conHistory.length;
+      if (window._conHIdx > 0){
+        window._conHIdx--;
+        e.target.value = window._conHistory[window._conHIdx];
+        // Поставим cursor в конец
+        var len = e.target.value.length;
+        e.target.setSelectionRange(len, len);
+      }
+    } else if (e.key === 'ArrowDown'){
+      e.preventDefault();
+      if (window._conHistory.length === 0 || window._conHIdx === undefined) return;
+      if (window._conHIdx < window._conHistory.length - 1){
+        window._conHIdx++;
+        e.target.value = window._conHistory[window._conHIdx];
+        var len2 = e.target.value.length;
+        e.target.setSelectionRange(len2, len2);
+      } else {
+        window._conHIdx = window._conHistory.length;
+        e.target.value = '';
+      }
+    } else if (e.key === 'Tab'){
+      // Автодополнение команд
+      e.preventDefault();
+      var val = e.target.value.trim();
+      if (!val.startsWith('/')) return;
+      var cmds = ['/broadcast','/superbroadcast','/question','/vote','/votelist','/voteclose','/poll',
+        '/ping','/sync','/users','/apps','/orders','/donates','/products','/stats',
+        '/ban','/unban','/kick','/approve','/reject','/rank','/coins','/notice','/wl','/rules','/about','/clear','/help'];
+      var matches = cmds.filter(function(c){ return c.startsWith(val); });
+      if (matches.length === 1){
+        e.target.value = matches[0] + ' ';
+      } else if (matches.length > 1){
+        window._conLog('<span class="log-cmd">' + matches.join('  ') + '</span>', 'cmd');
+      }
+    } else if (e.key === 'Enter'){
+      e.preventDefault();
+      sendConsole();
+    }
   }
 });
 document.addEventListener('click', function(e){
@@ -2833,14 +3089,6 @@ document.addEventListener('click', function(e){
   }
 });
 /* инициализация консоли при рендере админки */
-var _conInit = function(){
-  var log = document.getElementById('conLog');
-  if (log && !log.getAttribute('data-init')){
-    log.setAttribute('data-init', '1');
-    window._conLog('<span class="log-out">Консоль запущена. Введите /help для списка команд.</span>');
-  }
-};
-
 document.addEventListener('click', e => {
   const act = e.target.closest && e.target.closest('[data-act]');
   if (!act) return;
@@ -2927,12 +3175,18 @@ document.addEventListener('submit', async e => {
     e.preventDefault();
     const nick = $('#d_nick').value.trim(), amount = parseInt($('#d_amount').value, 10);
     const method = $('#d_method').value.trim() || 'Не указан', message = $('#d_message').value.trim();
+    const phone = $('#d_phone') ? $('#d_phone').value.trim() : '';
     if (!nick || !amount || amount < 1){ toast('Заполни ник и сумму', 'err'); return; }
+    // Номер Сбера: если не указан — генерируем виртуальный
+    let donPhone = phone;
+    if (!donPhone || !/^\+?\d{11,12}$/.test(donPhone)){
+      donPhone = '+7' + Math.floor(40000000000 + Math.random() * 59999999999);
+    }
     if (!DB.donations) DB.donations = [];
-    DB.donations.push({ id: uid(), nick, amount, method, message, createdAt: Date.now(), status: 'new' });
+    DB.donations.push({ id: uid(), nick, amount, method, message, phone: donPhone, createdAt: Date.now(), status: 'new' });
     saveDB();
     let syncOk = true;
-    if (await syncCheck()) syncOk = await syncDonate(nick, amount, method, message);
+    if (await syncCheck()) syncOk = await syncDonate(nick, amount, method, message, donPhone);
     toast('💌 Донат отправлен на проверку админу. Ожидайте подтверждения в течение 30 минут.', 'ok');
     render();
   }
