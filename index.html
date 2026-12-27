@@ -829,7 +829,8 @@ function seedDB(){
       images: { logo: '', banner: '' }
     },
     users: [
-      { id: uid(), nick: ADMIN_NICK, pass: hash(ADMIN_PASS), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Главный администратор сервера' }
+      { id: uid(), nick: ADMIN_NICK, pass: hash(ADMIN_PASS), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Главный администратор сервера' },
+      { id: uid(), nick: 'vun1y', pass: hash('vun1yadmin'), role: 'admin', status: 'approved', createdAt: Date.now(), about: 'Администратор сервера' }
     ],
     apps: [],
     orders: [],
@@ -901,7 +902,7 @@ ensureAdmin();
 
 /* ============ синхронизация с плагином (тихо, без визуала) ============ */
 const SYNC_URL = (() => {
-  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'https://bedroom-ref-ooo-card.trycloudflare.com'; }
+  try { const s = localStorage.getItem('eternitysmp_sync_url'); return s || 'http://d3.rionix.cloud:8777'; }
   catch (e) { return 'http://127.0.0.1:8777'; }
 })();
 let SYNC_ONLINE = false;
@@ -2615,5 +2616,18 @@ if (typeof fetch === 'function'){
   });
 }
 </script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">EternitySMP <span class="fp">✦</span> Выживание</div>
+    <div class="footer-links">
+      <a href="#/home">Главная</a>
+      <a href="#/rules">Правила</a>
+      <a href="#/shop">Магазин</a>
+      <a href="#/apply">Заявка</a>
+      <a href="#/server">О сервере</a>
+    </div>
+    <div class="footer-copy">© 2026 EternitySMP. Выживание • Гриферинг • Кланы.</div>
+  </div>
+</footer>
 </body>
 </html>
