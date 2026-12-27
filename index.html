@@ -2287,11 +2287,23 @@ const actions = {
     toast('💳 Заказ оформлен! Он появится у администрации.', 'ok');
     toggleCart(false);
   },
-  'user-approve': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'approved'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'approved' }); toast('✅ Проходка одобрена: ' + u.nick + ' (синхронизировано)', 'ok'); render(); },
+  'user-approve': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'approved'; saveDB(); if (await syncCheck()){ await syncCall('/user-status', { nick: u.nick, status: 'approved' }); await syncWhitelist('add', u.nick); } toast('✅ Проходка одобрена: ' + u.nick + ' (синхронизировано + добавлен в whitelist)', 'ok'); render(); },
   'user-ban': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'banned'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'banned' }); toast('🔨 Забанен: ' + u.nick + ' (синхронизировано)', 'err'); render(); },
-  'app-approve': (el, id) => {
+  'app-approve': async (el, id) => {
     const a = DB.apps.find(x => x.id === id);
-    if (a){ a.status = 'approved'; const u = DB.users.find(x => x.nick === a.nick); if (u) u.status = 'approved'; saveDB(); toast('✅ Заявка одобрена', 'ok'); render(); }
+    if (!a) return;
+    a.status = 'approved';
+    const u = DB.users.find(x => x.nick === a.nick);
+    if (u) u.status = 'approved';
+    saveDB();
+    if (await syncCheck()){
+      // Синхронизируем заявку и статус пользователя на сервер
+      await syncCall('/app-status', { id: a.id, status: 'approved' });
+      // Авто-добавление в whitelist при одобрении
+      await syncWhitelist('add', a.nick);
+    }
+    toast('✅ Заявка одобрена: ' + a.nick + ' (синхронизировано + в whitelist)', 'ok');
+    render();
   },
   'app-reject': (el, id) => { const a = DB.apps.find(x => x.id === id); if (a){ a.status = 'rejected'; saveDB(); toast('❌ Заявка отклонена'); render(); } },
   'user-role': async (el, id) => {
