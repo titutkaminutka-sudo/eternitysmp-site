@@ -1079,7 +1079,7 @@ function seedDB(){
       heroSub: 'Жёсткий сервер выживания. Открытый мир, честный ПвП и гриферинг. Пройди проходку — докажи, что выживешь.',
       announcement: '',
       about: 'EternitySMP — сервер выживания с регистрацией и проходкой через сайт, магазином доната и синхронизацией с серверным плагином. ПвП и гриферинг разрешены по правилам сервера.',
-      ip: 'play.eternitysmp.ru',
+      ip: 'd3.rionix.cloud:25030',
       rules: [
         "§§ Раздел I — Основные положения",
         "1.01. Регистрируя аккаунт, вы автоматически соглашаетесь со всеми правилами проекта и обязуетесь соблюдать их.",
@@ -3224,7 +3224,7 @@ document.addEventListener('submit', async e => {
     c.heroSub = $('#c_heroSub').value.trim();
     c.announcement = $('#c_announce').value.trim();
     c.about = $('#c_about').value.trim();
-    c.ip = $('#c_ip').value.trim() || 'play.eternitysmp.ru';
+    c.ip = $('#c_ip').value.trim() || 'd3.rionix.cloud:25030';
     c.rules = $('#c_rules').value.split('\n').map(s => s.trim()).filter(Boolean);
     if ($('#c_logoUrl').value.trim()) c.images.logo = $('#c_logoUrl').value.trim();
     if ($('#c_bannerUrl').value.trim()) c.images.banner = $('#c_bannerUrl').value.trim();
