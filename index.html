@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EternitySMP — официальный сайт сервера</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛏️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M50 6 L64 29 L94 34 L72 57 L80 88 L50 71 L20 88 L28 57 L6 34 L36 29 Z%22 fill=%22%23f0d98a%22 stroke=%22%23c99e3f%22 stroke-width=%226%22 stroke-linejoin=%22round%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -983,6 +983,227 @@ body{
 /* ===== END PRO-TIER upgrades =====
 /* Защита от нативной отправки форм (sendBeacon ошибка в file://) */
 form{onsubmit:return false}
+
+/* ================= ROYAL REDESIGN ================= */
+:root{
+  --gold:#f0d98a;--gold-2:#d4af37;--gold-soft:#f5e3a3;
+  --ink:#0a0713;--line-gold:rgba(240,217,138,.28);
+}
+body{
+  background:#08060f;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(212,175,55,.12),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 8% 8%,rgba(109,40,217,.20),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 92% 16%,rgba(219,39,119,.16),transparent 60%),
+    linear-gradient(180deg,#0d0920 0%,#0a0713 45%,#08060f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:'';position:fixed;inset:-10%;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(240,217,138,.28) 1px,transparent 1.4px);
+  background-size:130px 130px;
+  animation:goldDust 40s linear infinite;
+  opacity:.5;
+}
+@keyframes goldDust{
+  from{background-position:0 0,0 0}
+  to{background-position:130px 130px,-130px 130px}
+}
+.bg-orb{opacity:.5}
+.bg-orb.o1{background:radial-gradient(circle,rgba(240,217,138,.22),transparent 65%)}
+.bg-orb.o2{background:radial-gradient(circle,rgba(124,58,237,.28),transparent 65%)}
+.bg-orb.o3{background:radial-gradient(circle,rgba(219,39,119,.22),transparent 65%)}
+#scrollProgress{
+  background:linear-gradient(90deg,#ff2d78,#a855f7,#f0d98a);
+  box-shadow:0 0 14px rgba(240,217,138,.6),0 0 26px rgba(219,39,119,.5);
+}
+/* ---------- nav ---------- */
+.nav{
+  background:rgba(9,6,16,.85);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid rgba(240,217,138,.22);
+  box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 -1px 0 rgba(240,217,138,.12);
+}
+.brand::before{
+  content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M4 36 L4 12 L16 22 L24 4 L32 20 L40 4 L48 22 L56 12 L56 36 Z' fill='none' stroke='%23f0d98a' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='4' cy='10' r='2.6' fill='%23f0d98a'/%3E%3Ccircle cx='32' cy='18' r='2.6' fill='%23f0d98a'/%3E%3Ccircle cx='56' cy='10' r='2.6' fill='%23f0d98a'/%3E%3C/svg%3E");
+  width:26px;height:17px;display:block;
+}
+.brand span{
+  background:linear-gradient(120deg,#f5e3a3,#e9c46a 45%,#d4af37);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(240,217,138,.35));
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);text-shadow:0 0 16px rgba(240,217,138,.4)}
+/* ---------- hero ---------- */
+.hero.has-img{background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero.has-img::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,6,15,.35) 0%,rgba(8,6,15,.50) 55%,rgba(8,6,15,.92) 100%),
+    radial-gradient(ellipse 70% 55% at 50% 35%,transparent,rgba(8,6,15,.55));
+}
+.hero-card{
+  background:linear-gradient(160deg,rgba(16,11,28,.9),rgba(11,7,22,.8));
+  border:1px solid rgba(240,217,138,.35);
+  box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(240,217,138,.12),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero-card::before{
+  background:linear-gradient(135deg,rgba(240,217,138,.65),rgba(219,39,119,.4),rgba(109,40,217,.5),rgba(240,217,138,.65));
+}
+.hero-crest{
+  width:96px;height:96px;display:block;margin:0 auto 18px;
+  animation:crestFloat 5.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 26px rgba(240,217,138,.5));
+}
+@keyframes crestFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+.hero-title{
+  background:linear-gradient(120deg,#f5e3a3 0%,#fff3c4 18%,#e9c46a 45%,#fde8a3 62%,#d4af37 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(240,217,138,.4));
+  animation:goldShimmer 5s linear infinite;
+}
+@keyframes goldShimmer{to{background-position:220% center}}
+.hero-sub{color:#eadef7;text-shadow:0 0 22px rgba(240,217,138,.22)}
+.ip-pill{
+  border:1px solid rgba(240,217,138,.4);
+  background:rgba(12,8,24,.72);
+  box-shadow:0 0 24px rgba(240,217,138,.1),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.ip-pill:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 36px rgba(240,217,138,.32),0 12px 36px rgba(219,39,119,.25);
+}
+/* ---------- buttons ---------- */
+.mc-btn{border:1px solid rgba(240,217,138,.2)}
+.mc-btn:hover{box-shadow:0 12px 32px rgba(219,39,119,.4),0 0 22px rgba(240,217,138,.25)}
+.mc-btn.gold{
+  background:linear-gradient(135deg,#f5e3a3,#e9c46a 50%,#c99e3f);
+  color:#241a05;border-color:transparent;
+  box-shadow:0 8px 30px rgba(240,217,138,.4);
+}
+.mc-btn.gold:hover{filter:brightness(1.12);box-shadow:0 10px 42px rgba(240,217,138,.55)}
+.mc-btn.ghost{border-color:rgba(240,217,138,.45);color:var(--gold)}
+.mc-btn.ghost:hover{background:rgba(240,217,138,.1);border-color:var(--gold)}
+.mc-btn.cyan{border-color:rgba(240,217,138,.35);color:var(--gold-soft)}
+.mc-btn.dc{
+  background:linear-gradient(135deg,#5865F2,#4752c4);
+  color:#fff;border-color:rgba(114,137,218,.6);
+  box-shadow:0 8px 28px rgba(88,101,242,.35);
+}
+.mc-btn.dc:hover{
+  filter:brightness(1.15);
+  box-shadow:0 10px 40px rgba(88,101,242,.55),0 0 22px rgba(240,217,138,.25);
+}
+/* ---------- section titles ---------- */
+.section-title{
+  background:linear-gradient(120deg,#f5e3a3,#e9c46a 50%,#fde8a3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 20px rgba(240,217,138,.35));
+}
+.section-title::after{
+  background:linear-gradient(90deg,transparent,rgba(240,217,138,.75),rgba(219,39,119,.5),transparent);
+}
+.section-sub{color:#c8bce0}
+/* ---------- cards / panels / steps ---------- */
+.card{
+  background:linear-gradient(160deg,rgba(20,13,38,.8),rgba(11,7,22,.68));
+  border:1px solid rgba(240,217,138,.16);
+  box-shadow:0 16px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(240,217,138,.08);
+}
+.card::before{background:linear-gradient(90deg,transparent,rgba(240,217,138,.7),transparent)}
+.card:hover{
+  border-color:rgba(240,217,138,.4);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 34px rgba(240,217,138,.16);
+}
+.card .ico{filter:drop-shadow(0 0 18px rgba(240,217,138,.3))}
+.panel{
+  background:linear-gradient(160deg,rgba(20,13,38,.82),rgba(11,7,22,.74));
+  border:1px solid rgba(240,217,138,.2);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(240,217,138,.06);
+}
+.step{
+  background:linear-gradient(160deg,rgba(18,12,32,.78),rgba(10,7,18,.6));
+  border:1px solid rgba(240,217,138,.2);
+}
+.step::before{background:linear-gradient(90deg,transparent,rgba(240,217,138,.6),transparent)}
+.step .num{border-color:rgba(240,217,138,.45);color:var(--gold);box-shadow:0 0 20px rgba(240,217,138,.25)}
+/* ---------- inputs ---------- */
+.input,.textarea{background:rgba(9,6,16,.62);border:1px solid rgba(240,217,138,.22)}
+.input:focus,.textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(240,217,138,.14),0 0 24px rgba(240,217,138,.16);
+}
+/* ---------- ticker / badges ---------- */
+.ticker-track{background:rgba(12,8,24,.72);border:1px solid rgba(240,217,138,.25)}
+.ticker-inner .tk{color:var(--gold)}
+.badge.gold{background:rgba(240,217,138,.16);color:var(--gold);border:1px solid rgba(240,217,138,.3)}
+.badge.green{border:1px solid rgba(52,211,153,.3)}
+.badge.red{border:1px solid rgba(251,113,133,.3)}
+/* ---------- toasts ---------- */
+.toast{
+  background:linear-gradient(135deg,rgba(22,15,42,.96),rgba(11,7,22,.96));
+  border:1px solid rgba(240,217,138,.32);
+  box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 26px rgba(240,217,138,.12);
+}
+.toast.ok{border-color:rgba(240,217,138,.55);color:var(--gold-soft)}
+.toast.err{border-color:rgba(251,113,133,.5);color:#fecdd3}
+/* ---------- footer ---------- */
+footer{
+  background:linear-gradient(180deg,rgba(10,7,16,.5),rgba(6,4,12,.96));
+  border-top:1px solid rgba(240,217,138,.22);
+}
+footer::before{
+  background:linear-gradient(90deg,transparent,rgba(240,217,138,.65),rgba(219,39,119,.5),rgba(109,40,217,.6),transparent);
+}
+footer b{color:var(--gold-soft)}
+.foot-dc{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(240,217,138,.4)}
+.foot-dc:hover{text-shadow:0 0 16px rgba(240,217,138,.5)}
+/* ---------- inline svg icons ---------- */
+svg.ico-svg{
+  width:16px;height:16px;vertical-align:-3px;margin-right:7px;
+  display:inline-block;flex:none;
+}
+#voteBox .vote-ico svg{width:34px;height:34px}
+#broadcastBox .bc-ico svg{width:42px;height:42px}
+#broadcastOverlay.super .bc-ico svg{width:56px;height:56px}
+#authBox .auth-ico svg{width:34px;height:34px}
+/* ---------- Discord popup ---------- */
+#dcPopup{
+  position:fixed;left:50%;bottom:24px;
+  transform:translateX(-50%) translateY(150%);
+  z-index:250;width:min(450px,calc(100vw - 32px));
+  background:linear-gradient(160deg,rgba(22,15,42,.97),rgba(11,7,22,.97));
+  border:1px solid rgba(240,217,138,.45);
+  border-radius:22px;padding:20px 22px;
+  box-shadow:0 26px 80px rgba(0,0,0,.65),0 0 55px rgba(88,101,242,.28);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.25);
+}
+#dcPopup.show{transform:translateX(-50%) translateY(0)}
+#dcPopup .dc-close{
+  position:absolute;top:10px;right:12px;background:none;border:none;
+  color:var(--gold);font-size:16px;cursor:pointer;opacity:.7;transition:.2s;
+}
+#dcPopup .dc-close:hover{opacity:1}
+#dcPopup .dc-ico{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,#5865F2,#4752c4);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;box-shadow:0 0 26px rgba(88,101,242,.5);
+}
+#dcPopup .dc-ico svg{width:24px;height:24px;fill:#fff}
+#dcPopup .dc-title{
+  font-family:var(--font-display);font-weight:800;font-size:1.1rem;
+  color:var(--gold-soft);text-shadow:0 0 20px rgba(240,217,138,.3);margin-bottom:6px;
+}
+#dcPopup .dc-sub{font-size:.88rem;color:#d5cbe6;line-height:1.5;margin-bottom:16px}
+#dcPopup .dc-go{width:100%;justify-content:center}
+
 </style>
 </head>
 <body>
@@ -992,10 +1213,10 @@ form{onsubmit:return false}
 <div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div>
 <canvas id="particleCanvas"></canvas>
 <div id="voteOverlay"><div id="voteBox">
-  <div class="vote-ico" id="voteIco">🗳️</div>
+  <div class="vote-ico" id="voteIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h10"/><path d="M17 8v9"/></svg></div>
   <div class="vote-title" id="voteTitle">Голосование</div>
   <div class="vote-sub" id="voteSub">Выберите вариант</div>
-  <div class="vote-timer" id="voteTimer">⏱️ 00:00</div>
+  <div class="vote-timer" id="voteTimer"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>00:00</div>
   <div class="vote-options" id="voteOptions"></div>
   <div class="vote-results" id="voteResults" style="display:none"></div>
   <div class="vote-winner" id="voteWinner" style="display:none"></div>
@@ -1004,7 +1225,7 @@ form{onsubmit:return false}
   </div>
 </div></div>
 <div id="broadcastOverlay"><div id="broadcastBox">
-  <div class="bc-ico">📢</div>
+  <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4a1 1 0 0 0 1 1h3l8 4V5L8 9H5a1 1 0 0 0-1 1Z"/><path d="M17 8a4 4 0 0 1 0 8"/></svg></div>
   <div class="bc-title">БРОДКАСТ</div>
   <div class="bc-msg" id="broadcastMsg"></div>
   <button class="bc-close" onclick="window._closeBroadcast()">Хорошо</button>
@@ -1012,7 +1233,7 @@ form{onsubmit:return false}
 <div id="authOverlay">
   <div id="authBox">
     <button class="auth-close" id="authClose" onclick="window._closeAuth()">✕</button>
-    <div class="auth-ico" id="authIco">✍️</div>
+    <div class="auth-ico" id="authIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
     <div class="auth-title" id="authTitle">Регистрация</div>
     <div class="auth-sub" id="authSub">Создайте аккаунт — и сразу получите доступ к серверу</div>
     <div class="auth-tabs">
@@ -1051,9 +1272,14 @@ form{onsubmit:return false}
 <div id="toasts"></div>
 <script>
 'use strict';
+window.ASSETS = { banner: 'assets/royal-banner.webp', crest: 'assets/royal-crest.webp', logo: 'assets/royal-crest.webp' };
+const GLOBE_SVG = "<svg class=\"ico-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>";
+const DC_SVG = "<svg class=\"ico-svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a14.6 14.6 0 0 1 4.3 2.1 13.6 13.6 0 0 0-11.8 0A14.6 14.6 0 0 1 10.8 3.4L10.6 3a19.8 19.8 0 0 0-4.9 1.4C3.5 9.4 2.6 14.4 3 19.3a19.9 19.9 0 0 0 6 3l.5-.7c-.8-.3-1.6-.7-2.3-1.2l.6-.4a14.2 14.2 0 0 0 12 0l.6.4c-.7.5-1.5.9-2.3 1.2l.5.7a19.9 19.9 0 0 0 6-3c.5-5.6-.9-10.6-3.7-14.9ZM9.3 16.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm5.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z\"/></svg>";
+const CLOCK_SVG = "<svg class=\"ico-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/></svg>";
+const BELL_SVG = "<svg class=\"ico-svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/></svg>";
 window.addEventListener('error', function(e){
   var d = document.getElementById('app');
-  if (d) d.innerHTML = '<div style="padding:40px;text-align:center;color:#fda4af">⚠️ JS error: ' + (e.message||'unknown') + '</div>';
+  if (d) d.innerHTML = '<div style="padding:40px;text-align:center;color:#fda4af">▲ JS error: ' + (e.message||'unknown') + '</div>';
 });
 /* ============ константы ============ */
 const DB_KEY = 'eternitysmp_db_v1';
@@ -1136,23 +1362,23 @@ function seedDB(){
       { q: 'Что делать, если забыл пароль?', a: 'Воспользуйтесь формой входа — пароль сравнивается с запомненным на сервере хешем. Если аккаунт был создан локально без сервера, обратитесь к администратору через заявку.' }
     ],
     bans: [
-      { icon: '🌌', name: 'X-Ray и обзор сквозь блоки', desc: 'Моды, показывающие через блоки скрытые ресурсы, точки спавна и игроков. Любое использование — бан.' },
-      { icon: '🚶', name: 'Авто-ходьба, Fly, рывки', desc: 'Моды, дающие преимущество в перемещении: автоматический спринт, импульсные прыжки, полёт и неограниченные рывки.' },
-      { icon: '⚔️', name: 'Авто-удары, KillAura, Reach', desc: 'Моды, которые автоматически наносят удары, расширяют дальность или поражают без прямого удара.' },
-      { icon: '⛏️', name: 'Авто-майнинг и дропы', desc: 'Моды, автоматизирующие руду, дропы и сбор ресурсов — обесценивают игру и нарушают баланс.' },
-      { icon: '🔭', name: 'Читы радиуса и координат', desc: 'Моды, показывающие координаты через массивы и радиусы, помогающие находить игроков и постройки.' },
-      { icon: '🧪', name: 'Моды с запредельной производительностью', desc: 'Моды, позволяющие нагружать сервер и получать преимущество через технические значения.' }
+      { icon: '✦', name: 'X-Ray и обзор сквозь блоки', desc: 'Моды, показывающие через блоки скрытые ресурсы, точки спавна и игроков. Любое использование — бан.' },
+      { icon: '◆', name: 'Авто-ходьба, Fly, рывки', desc: 'Моды, дающие преимущество в перемещении: автоматический спринт, импульсные прыжки, полёт и неограниченные рывки.' },
+      { icon: '⚔', name: 'Авто-удары, KillAura, Reach', desc: 'Моды, которые автоматически наносят удары, расширяют дальность или поражают без прямого удара.' },
+      { icon: '⛏', name: 'Авто-майнинг и дропы', desc: 'Моды, автоматизирующие руду, дропы и сбор ресурсов — обесценивают игру и нарушают баланс.' },
+      { icon: '◎', name: 'Читы радиуса и координат', desc: 'Моды, показывающие координаты через массивы и радиусы, помогающие находить игроков и постройки.' },
+      { icon: '◉', name: 'Моды с запредельной производительностью', desc: 'Моды, позволяющие нагружать сервер и получать преимущество через технические значения.' }
     ],
     methods: [
-      { icon: '🏦', name: 'Банковская карта', desc: 'Оплата картой прямо на сайте. Сумма зачисляется сразу в ваш заказ.' },
-      { icon: '📱', name: 'QIWI / мобильный номер', desc: 'Оплата через QIWI-банк и мобильный номер.' },
-      { icon: '💳', name: 'Tinkoff (СБП)', desc: 'Оплата через Tinkoff по номеру телефона или QR.' }
+      { icon: '⬡', name: 'Банковская карта', desc: 'Оплата картой прямо на сайте. Сумма зачисляется сразу в ваш заказ.' },
+      { icon: '⌁', name: 'QIWI / мобильный номер', desc: 'Оплата через QIWI-банк и мобильный номер.' },
+      { icon: '❖', name: 'Tinkoff (СБП)', desc: 'Оплата через Tinkoff по номеру телефона или QR.' }
     ],
     products: [
-      { id: uid(), icon: '⛏️', name: 'Ранг «Ветеран»', desc: 'Приоритет входа, /kit ветерана, значок в чате', price: 149 },
-      { id: uid(), icon: '👑', name: 'Ранг «Легенда»', desc: 'Специальная печенье, премиум-чат, значок', price: 399 },
-      { id: uid(), icon: '💰', name: '500 внутр. монет', desc: 'Внутрисерверная валюта для рынка и клана', price: 99 },
-      { id: uid(), icon: '🎁', name: 'Кейс «Шахтёрский»', desc: 'Случайный лут: от алмазов до незерита', price: 129 }
+      { id: uid(), icon: '⛏', name: 'Ранг «Ветеран»', desc: 'Приоритет входа, /kit ветерана, значок в чате', price: 149 },
+      { id: uid(), icon: '❋', name: 'Ранг «Легенда»', desc: 'Специальная печенье, премиум-чат, значок', price: 399 },
+      { id: uid(), icon: '◆', name: '500 внутр. монет', desc: 'Внутрисерверная валюта для рынка и клана', price: 99 },
+      { id: uid(), icon: '✦', name: 'Кейс «Шахтёрский»', desc: 'Случайный лут: от алмазов до незерита', price: 129 }
     ]
   };
 }
@@ -1170,7 +1396,7 @@ function loadDB(){
 }
 function saveDB(d){
   try{ localStorage.setItem(DB_KEY, JSON.stringify(d || DB)); }
-  catch(e){ toast('⚠️ Хранилище переполнено', 'err'); }
+  catch(e){ toast('▲ Хранилище переполнено', 'err'); }
 }
 let DB = loadDB();
 function ensureAdmin(){
@@ -1324,7 +1550,7 @@ async function syncPull(){
 
   if (SYNC_STATUS.ip && !DB.content.ip) DB.content.ip = SYNC_STATUS.ip;
   saveDB();
-  toast('🔄 Данные синхронизированы с сервером', 'ok');
+  toast('↻ Данные синхронизированы с сервером', 'ok');
   render();
   return true;
 }
@@ -1367,6 +1593,7 @@ function navHtml(){
       ${u && u.role === 'admin' ? link('admin','Админ-панель') : ''}
     </nav>
     <div class="nav-right">
+      <a class="mc-btn dc sm" href="https://discord.gg/XMQJ5GNX9" target="_blank" rel="noopener" title="Discord — получить проходку">${DC_SVG}<span>Discord</span></a>
       <button class="mc-btn ghost sm" data-act="toggle-cart"><span id="cartCount">${cart.length}</span></button>
       ${u
         ? `<a class="nav-user" href="#/account"><span class="avatar">${esc((u.nick || '?').slice(0,1).toUpperCase())}</span>${esc(u.nick)}</a><button class="mc-btn red sm" data-act="logout">Выйти</button>`
@@ -1377,12 +1604,13 @@ function navHtml(){
 function footerHtml(){
   return `<footer><div class="wrap foot-in">
     <div><b>${esc(DB.content.serverName)}</b> — ${esc(DB.content.tagline)}</div>
-    <div>🌐 <b>${esc(DB.content.ip)}</b> • Регистрация, проходка, выживание</div>
+    <div>${GLOBE_SVG}<b>${esc(DB.content.ip)}</b> • Регистрация, проходка, выживание</div>
+    <div>${DC_SVG}<a class="foot-dc" href="https://discord.gg/XMQJ5GNX9" target="_blank" rel="noopener">Discord — получить проходку</a></div>
   </div></footer>`;
 }
 function announceHtml(){
   if (!DB.content.announcement) return '';
-  return `<div class="announce"><div class="announce-in"><span>📣</span><span>${esc(DB.content.announcement)}</span></div></div>`;
+  return `<div class="announce"><div class="announce-in"><span><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span>${esc(DB.content.announcement)}</span></div></div>`;
 }
 
 /* ============ страницы ============ */
@@ -1405,10 +1633,10 @@ function vShop(){
     <div class="grid c3" style="margin-top:36px">
       ${items.map(p => `
         <div class="card reveal" style="display:flex;flex-direction:column;gap:10px">
-          <div class="ico" style="font-size:40px">${esc(p.icon || '🎁')}</div>
+          <div class="ico" style="font-size:40px">${esc(p.icon || '✦')}</div>
           <h3 style="font-size:1.05rem">${esc(p.name)}</h3>
           ${p.desc ? `<p class="muted small" style="flex:1">${esc(p.desc)}</p>` : '<div style="flex:1"></div>'}
-          <div class="shop-price">💰 ${p.price} ₽</div>
+          <div class="shop-price">◆ ${p.price} ₽</div>
           <button class="mc-btn primary sm ripple-wrap" data-act="add-cart" data-id="${p.id}">В корзину</button>
         </div>`).join('')}
     </div>
@@ -1424,11 +1652,11 @@ function vServer(){
     <div class="grid c3" style="margin-top:36px">
       <div class="card reveal"><div class="ico" style="font-size:36px">◐</div><h3>Открытый мир</h3><p>Без вайпов и перезагрузок. Строишь, фармиш, выживаешь — мир принадлежит тем, кто держится.</p></div>
       <div class="card reveal"><div class="ico" style="font-size:36px">⚔</div><h3>Жёсткий ПвП</h3><p>Гриф разрешен. Базу броня, оружие — проверь себя в бою. Выживает сильнейший.</p></div>
-      <div class="card reveal"><div class="ico" style="font-size:36px">🛡</div><h3>Честные условия</h3><p>Читы и моды — блок. Без привилегий, без крипов. Только настоящая игра на равных.</p></div>
+      <div class="card reveal"><div class="ico" style="font-size:36px">⛡</div><h3>Честные условия</h3><p>Читы и моды — блок. Без привилегий, без крипов. Только настоящая игра на равных.</p></div>
     </div>
     <hr class="section-divider" style="margin:48px 0">
     <div class="section-glow reveal">
-      <h2 class="section-title" style="text-align:left;font-size:1.6rem;margin-bottom:8px">ℹ️ Как играть</h2>
+      <h2 class="section-title" style="text-align:left;font-size:1.6rem;margin-bottom:8px">◎ Как играть</h2>
       <div class="grid c2" style="margin-top:20px">
         <div class="panel"><h3>Проходка</h3><p class="muted">Регистрация на сайте → подача заявки → подтверждение администратором → доступ по IP.</p></div>
         <div class="panel"><h3>Синхронизация</h3><p class="muted">Сайт связан с плагином EternityServer: аккаунты, заявки и донаты — всё совпадает на сайте и сервере.</p></div>
@@ -1437,7 +1665,7 @@ function vServer(){
       </div>
     </div>
     <hr class="section-divider" style="margin:48px 0">
-    <h2 class="section-title">📖 Механики сервера</h2>
+    <h2 class="section-title">✦ Механики сервера</h2>
     <p class="section-sub">Основные механики — что можно делать и как устроена игра.</p>
     <div class="grid c2" style="margin-top:24px">
       <div class="panel"><h3>Строительство</h3><p class="muted">Стройте базы, укрепляйте форты, защищайте свою территорию. Территории защищены — гриф не может атаковать механики сервера.</p></div>
@@ -1458,7 +1686,7 @@ function vBans(){
       ${bans.map(b => `<div class="card reveal"><div class="ico" style="font-size:36px">${esc(b.icon||"⚠")}</div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p></div>`).join('')}
     </div>
     <div class="panel reveal" style="margin-top:36px">
-      <h3>⚠️ Важно</h3>
+      <h3>▲ Важно</h3>
       <p class="muted">Администрация проводит проверки в любой момент. Если вы используете запрещённый мод — бан гарантирован. При повторном нарушении бан становится постоянным.</p>
     </div>
   </div></section>`;
@@ -1517,9 +1745,10 @@ function vHome(){
     <span class="blk b1"></span><span class="blk b2"></span><span class="blk b3"></span><span class="blk b4"></span><span class="blk b5"></span>
     <div class="wrap hero-in" style="position:relative;z-index:3">
       <div class="hero-card">
+        <img class="hero-crest" src="assets/royal-crest.webp" alt="">
         <h1 class="hero-title">${esc(c.heroTitle)}</h1>
         <p class="hero-sub">${esc(c.heroSub)}</p>
-        <div class="ip-pill" data-act="copy-ip" title="Нажми, чтобы скопировать">🌐 ${esc(SYNC_ONLINE && SYNC_STATUS.ip ? SYNC_STATUS.ip : c.ip)} <span class="muted small">скопировать</span></div>
+        <div class="ip-pill" data-act="copy-ip" title="Нажми, чтобы скопировать">${GLOBE_SVG}${esc(SYNC_ONLINE && SYNC_STATUS.ip ? SYNC_STATUS.ip : c.ip)} <span class="muted small">скопировать</span></div>
         <div class="hero-actions">
           <a class="mc-btn gold ripple-wrap" href="#/apply">Пройти проходку</a>
           <a class="mc-btn cyan ripple-wrap" href="#/server">Узнать о сервере</a>
@@ -2275,7 +2504,7 @@ const actions = {
   'toggle-cart': () => toggleCart(),
   'copy-ip': () => {
     const ip = DB.content.ip;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ip).then(() => toast('📋 IP скопирован: ' + ip, 'ok'), () => toast('IP сервера: ' + ip));
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ip).then(() => toast('❋ IP скопирован: ' + ip, 'ok'), () => toast('IP сервера: ' + ip));
     else toast('IP сервера: ' + ip);
   },
   'logout': () => { SID = null; localStorage.removeItem(SES_KEY); toast('Вы вышли из аккаунта'); go('home'); render(); },
@@ -2490,18 +2719,18 @@ window._showVote = function(opts){
     var m = Math.floor(s / 60), sec = s % 60;
     return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
   }
-  timer.textContent = '⏱️ ' + fmtTime(remain);
+  timer.innerHTML = CLOCK_SVG + fmtTime(remain);
   timer.classList.remove('urgent');
   window._voteTimers[opts.voteId] = setInterval(function(){
     remain--;
     if (remain <= 0){
       clearInterval(window._voteTimers[opts.voteId]);
-      timer.textContent = '⏱️ Время вышло';
+      timer.innerHTML = CLOCK_SVG + 'Время вышло';
       timer.classList.add('urgent');
       window._endVote(opts.voteId);
       return;
     }
-    timer.textContent = '⏱️ ' + fmtTime(remain);
+    timer.innerHTML = CLOCK_SVG + fmtTime(remain);
     if (remain <= 10) timer.classList.add('urgent');
   }, 1000);
 
@@ -3285,10 +3514,13 @@ render = function(){ _origRender(); document.querySelectorAll('.reveal:not(.in)'
 initRipple();
 render();
 if (typeof requestAnimationFrame === 'function') initParticles();
+// Discord-плашка: через 20 сек после входа на сайт, один раз за сессию
+try { if (!localStorage.getItem('eternitysmp_dc_shown')) { setTimeout(function(){ try { localStorage.setItem('eternitysmp_dc_shown','1'); var dp = document.getElementById('dcPopup'); if (dp) dp.classList.add('show'); } catch(e){} }, 20000); } } catch(e) {}
+window._closeDc = function(){ var dp = document.getElementById('dcPopup'); if (dp) dp.classList.remove('show'); };
 if (typeof fetch === 'function'){
   syncCheck().then(() => {
     const ipEl = document.querySelector('.ip-pill');
-    if (ipEl && SYNC_ONLINE && SYNC_STATUS.ip) ipEl.innerHTML = '🌐 ' + SYNC_STATUS.ip + ' <span class="muted small">скопировать</span>';
+    if (ipEl && SYNC_ONLINE && SYNC_STATUS.ip) ipEl.innerHTML = GLOBE_SVG + SYNC_STATUS.ip + ' <span class="muted small">скопировать</span>';
     render();
     // Автоматическая синхронизация данных с плагином при старте
     if (SYNC_ONLINE){
@@ -3329,5 +3561,12 @@ window._loadBroadcast = function(){
     <div class="footer-copy">© 2026 EternitySMP. Выживание • Гриферинг • Кланы.</div>
   </div>
 </footer>
+<div id="dcPopup">
+  <button class="dc-close" onclick="window._closeDc()" aria-label="Закрыть">✕</button>
+  <div class="dc-ico"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a14.6 14.6 0 0 1 4.3 2.1 13.6 13.6 0 0 0-11.8 0A14.6 14.6 0 0 1 10.8 3.4L10.6 3a19.8 19.8 0 0 0-4.9 1.4C3.5 9.4 2.6 14.4 3 19.3a19.9 19.9 0 0 0 6 3l.5-.7c-.8-.3-1.6-.7-2.3-1.2l.6-.4a14.2 14.2 0 0 0 12 0l.6.4c-.7.5-1.5.9-2.3 1.2l.5.7a19.9 19.9 0 0 0 6-3c.5-5.6-.9-10.6-3.7-14.9ZM9.3 16.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm5.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></div>
+  <div class="dc-title">Discord — проходка на сервер</div>
+  <div class="dc-sub">Зайдите в Discord, чтобы получить проходку. Активация, помощь и новости проекта — в чате.</div>
+  <a class="mc-btn dc dc-go" href="https://discord.gg/XMQJ5GNX9" target="_blank" rel="noopener" onclick="window._closeDc()">Открыть Discord</a>
+</div>
 </body>
 </html>
