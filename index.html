@@ -267,35 +267,15 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:.2px}
   font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff;border-radius:14px;
   background:linear-gradient(135deg,#ff5c8a,#a855f7);box-shadow:0 6px 16px rgba(255,45,120,.4)}
 
-/* ---------- магазин ---------- */
-.prod{display:flex;flex-direction:column;gap:8px;text-align:center;align-items:center}
-.prod .p-ico{width:78px;height:78px;display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:24px;
-  background:linear-gradient(135deg,rgba(255,45,120,.14),rgba(139,92,246,.14));
-  border:1px solid var(--line);transition:transform .3s ease,box-shadow .3s ease}
-.prod:hover .p-ico{transform:translateY(-6px) rotate(-4deg) scale(1.05);box-shadow:0 12px 30px rgba(255,45,120,.25),0 0 40px rgba(139,92,246,.15)}
-.prod:hover .p-ico{transform:translateY(-5px) rotate(-4deg)}
-.prod .p-name{font-weight:900;font-size:16px;font-family:var(--font-display)}
-.prod .p-desc{color:var(--muted);font-size:13px;min-height:38px}
-.prod .p-price{font-size:21px;font-weight:900;color:var(--gold)}
-.prod .mc-btn{margin-top:auto}
-
-/* ---------- корзина ---------- */
 .drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;z-index:100;
   background:rgba(12,9,22,.95);backdrop-filter:blur(18px);border-left:1px solid var(--line);
   box-shadow:-20px 0 60px rgba(0,0,0,.6);transition:right .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
 .drawer.open{right:0}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line2);font-weight:900;font-size:17px;font-family:var(--font-display)}
 .drawer-
-.cart-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;animation:pageIn .3s ease both}
-.cart-row .ci{font-size:26px}
-.cart-row .cn{flex:1;font-weight:700;font-size:14px}
-.cart-row .cp{color:var(--gold);font-weight:800;font-size:14px}
-.drawer-foot{padding:16px;border-top:1px solid var(--line2)}
+.drawer-foot{.drawer-foot{padding:16px;border-top:1px solid var(--line2)}
 .drawer-overlay{position:fixed;inset:0;background:rgba(5,3,10,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(3px)}
 .drawer-overlay.open{opacity:1;pointer-events:auto}
-.icon-btn{background:none;border:none;color:var(--pink-soft);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:background .15s}
-.icon-btn:hover{background:rgba(255,45,120,.15)}
-.cart-empty{text-align:center;color:var(--muted);padding:40px 10px}
 
 /* ---------- формы ---------- */
 .form{max-width:520px;margin:0 auto}
@@ -393,19 +373,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 }
 
 
-/* ---------- донаты ---------- */
-.don-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.don-item{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line2);background:rgba(13,10,24,.72);transition:.3s}
-.don-item:hover{transform:translateY(-3px);border-color:rgba(255,92,138,.5);box-shadow:0 10px 30px rgba(255,45,120,.12)}
-.don-av{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(255,92,138,.25),rgba(168,85,247,.25));border:1px solid var(--line2)}
-.don-who{font-weight:800;font-size:15px}
-.don-msg{font-size:13px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
-.don-amt{margin-left:auto;text-align:right;flex:none}
-.don-amt b{display:block;font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--gold);text-shadow:0 0 18px rgba(255,193,7,.35)}
-.don-amt span{font-size:11px;color:var(--muted)}
-.don-section{margin-top:8px}
-
-/* ---------- дашборд ---------- */
+/* ---------- дашборд ---------- *//* ---------- дашборд ---------- */
 .dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
 .dstat{padding:20px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(145deg,rgba(255,45,120,.08),rgba(168,85,247,.1));transition:.3s;position:relative;overflow:hidden}
 .dstat::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,#ff5c8a,#a855f7);border-radius:4px 0 0 4px;opacity:.7}
@@ -413,12 +381,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .dstat .ico{font-size:28px;margin-bottom:10px;filter:drop-shadow(0 2px 8px rgba(255,45,120,.3))}
 .dstat .v{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1;background:linear-gradient(135deg,#ff5c8a,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .dstat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-top:6px;font-weight:600}
-.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding:18px 16px 6px;border:1px solid var(--line2);border-radius:18px;background:rgba(13,10,24,.72);margin-bottom:22px}
-.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
-.chart-bar{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#ff5c8a,#a855f7);transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:4px;box-shadow:0 0 18px rgba(255,45,120,.25)}
-.chart-lbl{font-size:11px;color:var(--muted)}
-.chart-sum{font-size:11px;color:var(--gold);font-weight:700}
-.feed{display:flex;flex-direction:column;gap:10px}
+.feed{display:flex;.feed{display:flex;flex-direction:column;gap:10px}
 .feed-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(13,10,24,.55);font-size:13px;animation:feedIn .4s both}
 .feed-item .fi{font-size:18px}
 .feed-item .ft{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
@@ -773,30 +736,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 /* bg-orb — медленное дрейфо (не мерцает, не скачет) */
 .bg-orb{animation:orbFloat 20s ease-in-out infinite}
 
-/* ---------- Лучшее на сервере — динамические карточки ---------- */
-.shop-card{position:relative;border-radius:22px;overflow:hidden;padding:32px 26px;text-align:center;
-  background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);
-  box-shadow:0 16px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);
-  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease}
-.shop-card::before{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .35s ease;
-  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,93,138,.15),transparent 60%)}
-.shop-card:hover{transform:translateY(-8px);border-color:rgba(255,93,138,.5);
-  box-shadow:0 28px 60px rgba(0,0,0,.45),0 0 50px rgba(255,93,138,.15),0 0 30px rgba(138,85,247,.1),inset 0 1px 0 rgba(255,255,255,.05)}
-.shop-card:hover::before{opacity:1}
-.shop-card-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;height:100%}
-.shop-ico{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:18px;
-  background:linear-gradient(145deg,rgba(255,45,120,.16),rgba(139,92,246,.16));border:1px solid var(--line);
-  transition:transform .35s ease,box-shadow .35s ease}
-.shop-card:hover .shop-ico{transform:translateY(-6px) rotate(-5deg) scale(1.05);
-  box-shadow:0 14px 32px rgba(255,45,120,.25),0 0 40px rgba(139,92,246,.15)}
-.shop-name{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:.02em}
-.shop-desc{color:var(--muted);font-size:.88rem;line-height:1.6;min-height:38px;margin-bottom:20px;flex:1;display:flex;align-items:center}
-.shop-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
-.shop-price{font-size:1.4rem;font-weight:800;
-  background:linear-gradient(135deg,#ff2d78,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.shop-empty-ico{width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px;
-  background:linear-gradient(145deg,rgba(139,92,246,.12),rgba(255,45,120,.12));border:1px solid var(--line2)}
-.mc-btn.sm{padding:10px 22px;font-size:.85rem;border-radius:12px}
+.mc-btn.sm{padding:10px 22px;font-size:.85rem;border-radius:12px}.mc-btn.sm{padding:10px 22px;font-size:.85rem;border-radius:12px}
 
 
 /* ===== PRO-TIER upgrades ===== */
@@ -976,9 +916,7 @@ body{
 .sync-spin{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ===== Shop price ===== */
-.shop-price{font-size:1.15rem;font-weight:900;color:var(--gold,#ffd54a);text-shadow:0 0 18px rgba(255,200,60,.45);letter-spacing:.02em}
-.card .mc-btn.sm{margin-top:4px;width:100%;justify-content:center}
+.card .mc-btn.sm{margin-top:4px;width:100%;justify-content:center}.card .mc-btn.sm{margin-top:4px;width:100%;justify-content:center}
 
 /* ===== END PRO-TIER upgrades =====
 /* Защита от нативной отправки форм (sendBeacon ошибка в file://) */
@@ -1204,6 +1142,48 @@ svg.ico-svg{
 #dcPopup .dc-sub{font-size:.88rem;color:#d5cbe6;line-height:1.5;margin-bottom:16px}
 #dcPopup .dc-go{width:100%;justify-content:center}
 
+
+/* ================= ROYAL v2 — строгий королевский, без неона ================= */
+body{
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%,rgba(212,175,55,.10),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 8% 8%,rgba(52,40,108,.50),transparent 60%),
+    radial-gradient(ellipse 70% 55% at 92% 16%,rgba(74,54,124,.42),transparent 60%),
+    linear-gradient(180deg,#0c0a18 0%,#0a0813 45%,#08060f 100%);
+}
+body::before{opacity:.32}
+.bg-orb{opacity:.30}
+.bg-orb.o1{background:radial-gradient(circle,rgba(212,175,55,.16),transparent 65%)}
+.bg-orb.o2{background:radial-gradient(circle,rgba(48,38,96,.60),transparent 65%)}
+.bg-orb.o3{background:radial-gradient(circle,rgba(104,76,130,.32),transparent 65%)}
+/* hero blobs: neon -> deep royal gold/indigo/violet, soft */
+.blk.b1{background:#c9a227;box-shadow:0 0 120px 40px rgba(201,162,39,.16)}
+.blk.b2{background:#3a2f6e;box-shadow:0 0 120px 40px rgba(58,47,110,.42)}
+.blk.b3{background:#7a6438;box-shadow:0 0 100px 30px rgba(122,100,56,.20)}
+.blk.b4{background:#463a86;box-shadow:0 0 100px 30px rgba(70,58,134,.38)}
+.blk.b5{background:#a98a4a;box-shadow:0 0 80px 24px rgba(169,138,74,.20)}
+/* hovers: убираем неоновые свечения */
+.mc-btn:hover{box-shadow:0 12px 32px rgba(48,38,96,.55),0 0 20px rgba(212,175,55,.18)}
+.mc-btn.cyan{
+  background:rgba(28,20,52,.65);
+  border-color:rgba(212,175,55,.4);
+  color:var(--gold-soft);
+}
+.mc-btn.cyan:hover{box-shadow:0 10px 34px rgba(48,38,96,.5),0 0 20px rgba(212,175,55,.22)}
+.card:hover{
+  border-color:rgba(212,175,55,.4);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(212,175,55,.12);
+}
+.badge.cyan{background:rgba(212,175,55,.14);color:var(--gold);border:1px solid rgba(212,175,55,.3)}
+.badge.violet{border:1px solid rgba(109,40,217,.4)}
+.section-title{filter:drop-shadow(0 2px 18px rgba(212,175,55,.28))}
+.vr-count{color:var(--gold)!important}
+.dstat{border-color:rgba(212,175,55,.2)}
+.dstat::before{background:linear-gradient(180deg,#d4af37,#8a6d1f)}
+.dstat .ico{filter:drop-shadow(0 2px 8px rgba(212,175,55,.3))}
+.dstat .v{background:linear-gradient(135deg,#f5e3a3,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.feed-item{border-color:rgba(212,175,55,.18)}
+
 </style>
 </head>
 <body>
@@ -1260,16 +1240,7 @@ svg.ico-svg{
   </div>
 </div>
 <div id="app"></div>
-<div id="cartDrawer">
-  <div class="cart-head">
-    <h3>Корзина</h3>
-    <button class="icon-btn" data-act="toggle-cart" style="font-size:20px">✕</button>
-  </div>
-  <div class="cart-body" id="cartBody"></div>
-  <div class="cart-foot" id="cartFoot"></div>
-</div>
-<div id="drawerOverlay" data-act="toggle-cart"></div>
-<div id="toasts"></div>
+<div id="toasts"></div><div id="toasts"></div>
 <script>
 'use strict';
 window.ASSETS = { banner: 'assets/royal-banner.webp', crest: 'assets/royal-crest.webp', logo: 'assets/royal-crest.webp' };
@@ -1284,7 +1255,6 @@ window.addEventListener('error', function(e){
 /* ============ константы ============ */
 const DB_KEY = 'eternitysmp_db_v1';
 const SES_KEY = 'eternitysmp_session_v1';
-const CART_KEY = 'eternitysmp_cart_v1';
 const ADMIN_NICK = 'Krokodil';
 const ADMIN_PASS = 'Krokodildo67';
 
@@ -1304,7 +1274,7 @@ function seedDB(){
       heroTitle: 'EternitySMP',
       heroSub: 'Жёсткий сервер выживания. Открытый мир, честный ПвП и гриферинг. Пройди проходку — докажи, что выживешь.',
       announcement: '',
-      about: 'EternitySMP — сервер выживания с регистрацией и проходкой через сайт, магазином доната и синхронизацией с серверным плагином. ПвП и гриферинг разрешены по правилам сервера.',
+      about: 'EternitySMP — сервер выживания с регистрацией и проходкой через сайт и синхронизацией с серверным плагином. ПвП и гриферинг разрешены по правилам сервера.',
       ip: 'd3.rionix.cloud:25030',
       rules: [
         "§§ Раздел I — Основные положения",
@@ -1348,7 +1318,6 @@ function seedDB(){
     ],
     apps: [],
     orders: [],
-    donations: [],
     whitelist: [],
     whitelistEnabled: false,
     clans: [],
@@ -1357,8 +1326,7 @@ function seedDB(){
       { q: 'Как попасть на сервер?', a: 'Создайте аккаунт на сайте, подайте заявку на проходку — администратор рассмотрит её в админ-панели и откроет доступ по IP сервера.' },
       { q: 'Можно ли грифить и воевать?', a: 'Да, гриф и рейды против игроков разрешены по правилам сервера. Но территория сервера и его механики защищены — атаковать или разрушать их запрещено, это грозит баном.' },
       { q: 'Что такое проходка и как долго её ждать?', a: 'Проходка — это проверка администратором вашей заявки перед входом. Время рассмотрения зависит от загрузки администрации; статус заявки виден в админ-панели.' },
-      { q: 'Как работает магазин доната?', a: 'Выберите товар в магазине, добавьте в корзину и оформите заказ. Заказ сразу появляется у администрации, ранг или валюта выдаются после подтверждения.' },
-      { q: 'Синхронизируется ли сайт с сервером?', a: 'Да — аккаунты, заявки и донаты отправляются на серверный плагин EternityServer. Если плагин недоступен, сайт работает в локальном режиме и данные сохраняются в браузере.' },
+      { q: 'Синхронизируется ли сайт с сервером?', a: 'Да — аккаунты, заявки отправляются на серверный плагин EternityServer. Если плагин недоступен, сайт работает в локальном режиме и данные сохраняются в браузере.' },
       { q: 'Что делать, если забыл пароль?', a: 'Воспользуйтесь формой входа — пароль сравнивается с запомненным на сервере хешем. Если аккаунт был создан локально без сервера, обратитесь к администратору через заявку.' }
     ],
     bans: [
@@ -1369,17 +1337,6 @@ function seedDB(){
       { icon: '◎', name: 'Читы радиуса и координат', desc: 'Моды, показывающие координаты через массивы и радиусы, помогающие находить игроков и постройки.' },
       { icon: '◉', name: 'Моды с запредельной производительностью', desc: 'Моды, позволяющие нагружать сервер и получать преимущество через технические значения.' }
     ],
-    methods: [
-      { icon: '⬡', name: 'Банковская карта', desc: 'Оплата картой прямо на сайте. Сумма зачисляется сразу в ваш заказ.' },
-      { icon: '⌁', name: 'QIWI / мобильный номер', desc: 'Оплата через QIWI-банк и мобильный номер.' },
-      { icon: '❖', name: 'Tinkoff (СБП)', desc: 'Оплата через Tinkoff по номеру телефона или QR.' }
-    ],
-    products: [
-      { id: uid(), icon: '⛏', name: 'Ранг «Ветеран»', desc: 'Приоритет входа, /kit ветерана, значок в чате', price: 149 },
-      { id: uid(), icon: '❋', name: 'Ранг «Легенда»', desc: 'Специальная печенье, премиум-чат, значок', price: 399 },
-      { id: uid(), icon: '◆', name: '500 внутр. монет', desc: 'Внутрисерверная валюта для рынка и клана', price: 99 },
-      { id: uid(), icon: '✦', name: 'Кейс «Шахтёрский»', desc: 'Случайный лут: от алмазов до незерита', price: 129 }
-    ]
   };
 }
 function loadDB(){
@@ -1388,7 +1345,6 @@ function loadDB(){
     if (!raw) { const d = seedDB(); saveDB(d); return d; }
     const d = JSON.parse(raw);
     if (!d.content || !d.users) throw 0;
-    if (!Array.isArray(d.donations)) d.donations = [];
     if (!Array.isArray(d.whitelist)) d.whitelist = [];
     if (typeof d.whitelistEnabled !== 'boolean') d.whitelistEnabled = false;
     return d;
@@ -1542,9 +1498,7 @@ async function syncPull(){
   }
 
   if (Array.isArray(data.apps)) DB.apps = mergeArray(DB.apps, data.apps, 'id');
-  if (Array.isArray(data.donations)) DB.donations = mergeArray(DB.donations, data.donations, 'id');
   if (Array.isArray(data.orders)) DB.orders = mergeArray(DB.orders, data.orders, 'id');
-  if (Array.isArray(data.products)) DB.products = mergeArray(DB.products, data.products, 'id');
   if (Array.isArray(data.whitelist)) DB.whitelist = data.whitelist;
   if (typeof data.whitelistEnabled === 'boolean') DB.whitelistEnabled = data.whitelistEnabled;
 
@@ -1561,7 +1515,6 @@ async function syncLogin(nick, pass){
   return { ok: true, user: r.user };
 }
 async function syncApply(nick, age, about, reason){ const r = await syncCall('/app', { nick, age, about, reason }); return r && r.ok; }
-async function syncDonate(nick, amount, method, message, phone){ const r = await syncCall('/donate', { nick, amount, method, message, phone }); return r && r.ok; }
 async function syncNick(oldNick, newNick){ const r = await syncCall('/nick', { oldNick, newNick }); return r && r.ok; }
 async function syncWhitelist(action, nick){ const r = await syncCall('/whitelist', { action, nick }); return r && r.ok; }
 
@@ -1589,12 +1542,11 @@ function navHtml(){
   return `<header class="nav"><div class="wrap nav-in">
     <a href="#/home" class="brand"><span>${esc(DB.content.serverName)}</span></a>
     <nav class="nav-links">
-      ${link('home','Главная')}${link('server','О сервере')}${link('rules','Правила')}${link('bans','Запрещённые')}${link('shop','Магазин')}${link('apply','Подать заявку')}
+      ${link('home','Главная')}${link('server','О сервере')}${link('rules','Правила')}${link('bans','Запрещённые')}${link('apply','Подать заявку')}
       ${u && u.role === 'admin' ? link('admin','Админ-панель') : ''}
     </nav>
     <div class="nav-right">
       <a class="mc-btn dc sm" href="https://discord.gg/XMQJ5GNX9" target="_blank" rel="noopener" title="Discord — получить проходку">${DC_SVG}<span>Discord</span></a>
-      <button class="mc-btn ghost sm" data-act="toggle-cart"><span id="cartCount">${cart.length}</span></button>
       ${u
         ? `<a class="nav-user" href="#/account"><span class="avatar">${esc((u.nick || '?').slice(0,1).toUpperCase())}</span>${esc(u.nick)}</a><button class="mc-btn red sm" data-act="logout">Выйти</button>`
         : `<button class="mc-btn sm" onclick="window._openAuth('login')">Войти</button>`}
@@ -1614,130 +1566,12 @@ function announceHtml(){
 }
 
 /* ============ страницы ============ */
-/* ---------- vShop ---------- */
-
-
-function vShop(){
-  const items = (DB.products || []).slice().reverse();
-  if (!items.length){
-    return `<section class="section"><div class="wrap" style="max-width:680px;text-align:center">
-      <h2 class="section-title">Магазин</h2>
-      <div class="panel reveal" style="margin-top:36px">
-        <p class="muted" style="text-align:center;font-size:1.05rem">В магазине пока ничего нет.</p>
-      </div>
-    </div></section>`;
-  }
-  return `<section class="section"><div class="wrap">
-    <h2 class="section-title">Магазин</h2>
-    <p class="section-sub">Донат-предметы: закажи — и администрация выдаст их на сервере.</p>
-    <div class="grid c3" style="margin-top:36px">
-      ${items.map(p => `
-        <div class="card reveal" style="display:flex;flex-direction:column;gap:10px">
-          <div class="ico" style="font-size:40px">${esc(p.icon || '✦')}</div>
-          <h3 style="font-size:1.05rem">${esc(p.name)}</h3>
-          ${p.desc ? `<p class="muted small" style="flex:1">${esc(p.desc)}</p>` : '<div style="flex:1"></div>'}
-          <div class="shop-price">◆ ${p.price} ₽</div>
-          <button class="mc-btn primary sm ripple-wrap" data-act="add-cart" data-id="${p.id}">В корзину</button>
-        </div>`).join('')}
-    </div>
-  </div></section>`;
-}
-
-/* ---------- vServer ---------- */
-function vServer(){
-  const c = DB.content;
-  return `<section class="section"><div class="wrap">
-    <h2 class="section-title">EternitySMP — сервер выживания</h2>
-    <p class="section-sub">Открытый мир, жёсткий ПвП и честные правила. Выживает не тот, кто везде мирный.</p>
-    <div class="grid c3" style="margin-top:36px">
-      <div class="card reveal"><div class="ico" style="font-size:36px">◐</div><h3>Открытый мир</h3><p>Без вайпов и перезагрузок. Строишь, фармиш, выживаешь — мир принадлежит тем, кто держится.</p></div>
-      <div class="card reveal"><div class="ico" style="font-size:36px">⚔</div><h3>Жёсткий ПвП</h3><p>Гриф разрешен. Базу броня, оружие — проверь себя в бою. Выживает сильнейший.</p></div>
-      <div class="card reveal"><div class="ico" style="font-size:36px">⛡</div><h3>Честные условия</h3><p>Читы и моды — блок. Без привилегий, без крипов. Только настоящая игра на равных.</p></div>
-    </div>
-    <hr class="section-divider" style="margin:48px 0">
-    <div class="section-glow reveal">
-      <h2 class="section-title" style="text-align:left;font-size:1.6rem;margin-bottom:8px">◎ Как играть</h2>
-      <div class="grid c2" style="margin-top:20px">
-        <div class="panel"><h3>Проходка</h3><p class="muted">Регистрация на сайте → подача заявки → подтверждение администратором → доступ по IP.</p></div>
-        <div class="panel"><h3>Синхронизация</h3><p class="muted">Сайт связан с плагином EternityServer: аккаунты, заявки и донаты — всё совпадает на сайте и сервере.</p></div>
-        <div class="panel"><h3>Кланы</h3><p class="muted">Объединяйтесь, делите ресурсы и защищайтесь от рейдов. Сила — в клане.</p></div>
-        <div class="panel"><h3>Правила</h3><p class="muted">Перед входом ознакомься с правилами. Читы, токсичность и дюпы — бан.</p></div>
-      </div>
-    </div>
-    <hr class="section-divider" style="margin:48px 0">
-    <h2 class="section-title">✦ Механики сервера</h2>
-    <p class="section-sub">Основные механики — что можно делать и как устроена игра.</p>
-    <div class="grid c2" style="margin-top:24px">
-      <div class="panel"><h3>Строительство</h3><p class="muted">Стройте базы, укрепляйте форты, защищайте свою территорию. Территории защищены — гриф не может атаковать механики сервера.</p></div>
-      <div class="panel"><h3>Фарминг</h3><p class="muted">Копайте ресурсы, создавайте снаряжение, ищите лут. Чистый мир — для тех, кто фармит честно.</p></div>
-      <div class="panel"><h3>Торговля</h3><p class="muted">Меняйтесь ресурсами с другими игроками. Торговля только через сайт — без накруток.</p></div>
-      <div class="panel"><h3>Задачи</h3><p class="muted">Выполняйте задачи развития сервера. Достижения и ранги — награда за упорство.</p></div>
-    </div>
-  </div></section>`;
-}
-
-/* ---------- vBans ---------- */
-function vBans(){
-  const bans = DB.bans || [];
-  return `<section class="section"><div class="wrap">
-    <h2 class="section-title">Запрещённое — бан без предупреждения</h2>
-    <p class="section-sub">Любое использование запрещённых модов или читов приведёт к бану без предупреждения. Проверка проходит постоянно.</p>
-    <div class="grid c3" style="margin-top:36px">
-      ${bans.map(b => `<div class="card reveal"><div class="ico" style="font-size:36px">${esc(b.icon||"⚠")}</div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p></div>`).join('')}
-    </div>
-    <div class="panel reveal" style="margin-top:36px">
-      <h3>▲ Важно</h3>
-      <p class="muted">Администрация проводит проверки в любой момент. Если вы используете запрещённый мод — бан гарантирован. При повторном нарушении бан становится постоянным.</p>
-    </div>
-  </div></section>`;
-}
-
-/* ---------- vFaq ---------- */
-function vFaq(){
-  const faq = DB.faq || [];
-  return `<section class="section"><div class="wrap" style="max-width:860px">
-    <h2 class="section-title">Вопросы и ответы</h2>
-    <p class="section-sub">Самые частые вопросы о сервере, проходке и правилах.</p>
-    <div style="margin-top:36px">
-      ${faq.map(f => `<div class="panel reveal" style="margin-bottom:16px"><h3 style="color:var(--pink-soft)">Q: ${esc(f.q)}</h3><p class="muted" style="margin-top:8px">${esc(f.a)}</p></div>`).join('')}
-    </div>
-  </div></section>`;
-}
-
-/* ---------- vClans ---------- */
-function vClans(){
-  const clans = DB.clans || [];
-  return `<section class="section"><div class="wrap">
-    <h2 class="section-title">Кланы сервера</h2>
-    <p class="section-sub">Объединяйтесь в кланы, делите ресурсы и защищайтесь от рейдов. Сила — в клане.</p>
-    ${clans.length ? `<div class="grid c3" style="margin-top:36px">
-      ${clans.map(c => `<div class="card reveal"><div class="ico" style="font-size:36px">${esc(c.icon||'◉')}</div><h3>${esc(c.name)}</h3><p>${esc(c.desc||'Клан на сервере')}</p></div>`).join('')}
-    </div>` : `<div class="panel reveal" style="margin-top:36px"><h3>Кланов пока нет</h3><p class="muted">Кланы создаются игроками. Объединяйтесь, чтобы выжить и защищаться от рейдов.</p></div>`}
-    <div class="panel reveal" style="margin-top:36px">
-      <h3>💡 Как создать клан</h3>
-      <p class="muted">Соберите команду, договоритесь о правилах и создайте клан. Кланы помогают в грифе, рейдерстве и выживании.</p>
-    </div>
-  </div></section>`;
-}
-
-/* ---------- vNews ---------- */
-function vNews(){
-  const news = (DB.news || []).slice().sort((a, b) => b.createdAt - a.createdAt);
-  return `<section class="section"><div class="wrap" style="max-width:860px">
-    <h2 class="section-title">Новости сервера</h2>
-    <p class="section-sub">Важная информация: изменения правил, набор, обновления.</p>
-    ${news.length ? `<div style="margin-top:36px">
-      ${news.map(n => `<a class="card reveal" href="#/news-detail/${n.id}" style="text-decoration:none;color:inherit;display:block;margin-bottom:16px"><div class="news-date">${fmtDate(n.createdAt)}</div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></a>`).join('')}
-    </div>` : `<div class="panel reveal" style="margin-top:36px"><p class="muted" style="text-align:center">Пока нет новостей. Администрация публикует их по мере необходимости.</p></div>`}
-  </div></section>`;
-}
-
+/* ---------- vShop ---------- (удалён: донаты убраны) ---------- */
 
 function vHome(){
   const c = DB.content;
-  const top = (DB.products || []).filter(p => p.home);
   const bannerImg = c.images.banner || (window.ASSETS && window.ASSETS.banner);
-  const defaultBanner = `radial-gradient(ellipse 100% 80% at 20% 0%, rgba(255,45,120,.28), transparent 55%), radial-gradient(ellipse 80% 60% at 90% 10%, rgba(168,85,247,.25), transparent 55%), linear-gradient(135deg,#1a0f2e 0%,#2a1248 35%,#0f0a1e 70%,#1a0f2e 100%)`;
+  const defaultBanner = `radial-gradient(ellipse 100% 80% at 20% 0%, rgba(212,175,55,.15), transparent 55%), radial-gradient(ellipse 80% 60% at 90% 10%, rgba(60,46,120,.40), transparent 55%), linear-gradient(135deg,#0f0c1e 0%,#1a1336 35%,#0a0816 70%,#0f0c1e 100%)`;
   const bannerStyle = bannerImg ? `background-image:linear-gradient(rgba(7,6,12,.45), rgba(7,6,12,.8)), url('${bannerImg}')` : defaultBanner;
   const tick = 'Регистрация <span class="tk">✦</span> Проходка <span class="tk">✦</span> Выживание <span class="tk">✦</span> ПвП <span class="tk">✦</span> Кланы <span class="tk">✦</span> ';
   return `
@@ -1763,8 +1597,8 @@ function vHome(){
     <p class="section-sub">${esc(c.tagline)}</p>
     <div class="grid c3">
       <div class="card"><div class="ico">📝</div><h3>Регистрация и проходка</h3><p>Создай аккаунт на сайте и подай заявку. Администратор рассмотрит её и откроет доступ к серверу.</p></div>
-      <div class="card"><div class="ico">◎</div><h3>Магазин доната</h3><p>Ранг, валюта и кейсы. Оформляй заказ в корзине — он попадёт в админку для обработки.</p></div>
-      <div class="card"><div class="ico">🔗</div><h3>Синхронизация с сервером</h3><p>Плагин EternityServer принимает аккаунты, пароли, заявки и донаты — данные на сайте и сервере совпадают.</p></div>
+      <div class="card"><div class="ico">❋</div><h3>Королевский сервис</h3><p>Поддержка сообщества, помощь администрации и чёткие правила — сервер для тех, кто выживает честно.</p></div>
+      <div class="card"><div class="ico">⬡</div><h3>Синхронизация с сервером</h3><p>Плагин EternityServer принимает аккаунты, пароли и заявки — данные на сайте и сервере совпадают.</p></div>
     </div>
   </div></section>
   <section class="section" style="padding-top:0"><div class="wrap">
@@ -1785,47 +1619,7 @@ function vHome(){
     </div>
     <p class="muted small" style="margin-top:16px;text-align:center">Полный список правил — на странице <a href="#/rules" style="color:var(--gold)">«Правила»</a>.</p>
   </div></section>
-  <section class="section" style="padding-top:0"><div class="wrap">
-    <h2 class="section-title">Лучшее на сервере</h2>
-    <p class="section-sub">Донат-предметы и бонусы для твоего игрока. Выбери, добавь в корзину и оформите заказ.</p>
-    ${top.length ? `<div class="grid c3" style="margin-top:40px">
-      ${top.map(p => `<div class="card reveal shop-card" data-tilt>
-        <div class="shop-card-inner">
-          <div class="shop-ico">${esc(p.icon||'◎')}</div>
-          <h3 class="shop-name">${esc(p.name)}</h3>
-          <p class="shop-desc">${esc(p.desc||'')}</p>
-          <div class="shop-foot">
-            <span class="shop-price">${p.price} ₽</span>
-            <button class="mc-btn sm ripple-wrap" data-act="add-cart" data-id="${p.id}">В корзину</button>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>
-    <div style="text-align:center;margin-top:32px">
-      <a class="mc-btn primary" href="#/shop">Все товары в магазине →</a>
-    </div>` : `<div class="panel reveal" style="margin-top:36px;text-align:center">
-      <div class="shop-empty-ico">◎</div>
-      <p class="muted" style="font-size:1.05rem">В магазине пока ничего нет. Администрация добавит товары по мере подготовки.</p>
-    </div>`}
-  </div></section>
-  ${donationsSection()}`;
-}
-
-function donationsSection(){
-  const ds = (DB.donations || []).slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
-  if (!ds.length) return '';
-  const total = (DB.donations || []).reduce((s, d) => s + (Number(d.amount)||0), 0);
-  return `<section class="section" style="padding-top:0"><div class="wrap">
-    <h2 class="section-title">Поддержка игроков</h2>
-    <p class="section-sub">Недавние донаты — ${total} ₽ на развитие сервера. Спасибо каждому!</p>
-    <div class="don-grid">
-      ${ds.map(d => `<div class="don-item">
-        <div class="don-av">${esc(d.nick.slice(0, 1).toUpperCase())}</div>
-        <div><div class="don-who">${esc(d.nick)}</div><div class="don-msg">${esc(d.message || d.method)}</div></div>
-        <div class="don-amt"><b>+${Number(d.amount)||0} ₽</b><span>${esc(d.phone || d.method)}</span></div>
-      </div>`).join('')}
-    </div>
-  </div></section>`;
+  }`;
 }
 
 function vRules(){
@@ -1993,13 +1787,11 @@ function vAdmin(){
       <p class="muted">Админ-панель доступна только администратору сервера.</p>
       <button class="mc-btn" style="margin-top:18px" onclick="window._openAuth('login')">Войти</button></div></div></section>`;
   }
-  const tabs = [['overview','Обзор'],['apps','Заявки'],['users','Пользователи'],['shop','Магазин'],['donations','Донаты'],['content','Контент'],['settings','Настройки']];
+  const tabs = [['overview','Обзор'],['apps','Заявки'],['users','Пользователи'],['content','Контент'],['settings','Настройки']];
   let body = '';
   if (admTab === 'overview') body = admOverview();
   else if (admTab === 'apps') body = admApps();
   else if (admTab === 'users') body = admUsers();
-  else if (admTab === 'shop') body = admShop();
-  else if (admTab === 'donations') body = admDonations();
   else if (admTab === 'content') body = admContent();
   else if (admTab === 'settings') body = admSettings();
   return `<section class="section"><div class="wrap">
@@ -2039,40 +1831,17 @@ function vAdmin(){
 function admOverview(){
   const pendingUsers = DB.users.filter(x => x.status === 'pending').length;
   const newApps = DB.apps.filter(a => a.status === 'new').length;
-  const income = DB.orders.reduce((s, o) => s + o.total, 0);
-  const donSum = (DB.donations || []).reduce((s, d) => s + (Number(d.amount)||0), 0);
-  const days = [];
-  for (let i = 6; i >= 0; i--){
-    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - i);
-    const start = d.getTime(), end = start + 86400000;
-    let sum = 0;
-    DB.orders.forEach(o => { if (o.createdAt >= start && o.createdAt < end) sum += o.total; });
-    (DB.donations||[]).forEach(x => { if (x.createdAt >= start && x.createdAt < end) sum += x.amount; });
-    days.push({ label: d.getDate() + '.' + (d.getMonth()+1), sum });
-  }
-  const maxDay = Math.max(1, ...days.map(x => x.sum));
   const feed = [];
   DB.apps.slice(-8).reverse().forEach(a => feed.push({ t:a.createdAt, ico:'◆', text:'Заявка от <b>'+esc(a.nick)+'</b>' }));
-  DB.orders.slice(-8).reverse().forEach(o => feed.push({ t:o.createdAt, ico:'💳', text:'Заказ #'+o.id.slice(-5)+' от <b>'+esc(o.nick)+'</b> — '+o.total+' ₽' }));
-  (DB.donations||[]).slice(-8).reverse().forEach(d => feed.push({ t:d.createdAt, ico:'◆', text:'Донат от <b>'+esc(d.nick)+'</b> — +'+d.amount+' ₽' }));
-  DB.users.slice(-6).reverse().forEach(u => feed.push({ t:u.createdAt, ico:'🆕', text:'Регистрация: <b>'+esc(u.nick)+'</b>' }));
+  DB.users.slice(-6).reverse().forEach(u => feed.push({ t:u.createdAt, ico:'✦', text:'Регистрация: <b>'+esc(u.nick)+'</b>' }));
   feed.sort((a,b)=>b.t-a.t).slice(0,9);
   return `<div class="dash-stats">
-    <div class="dstat"><div class="ico">👥</div><div class="v">${DB.users.length}</div><div class="k">Игроков</div></div>
-    <div class="dstat"><div class="ico">⏳</div><div class="v">${pendingUsers+newApps}</div><div class="k">Ждут решения</div></div>
-    <div class="dstat"><div class="ico">💳</div><div class="v">${income} ₽</div><div class="k">Доход магазина</div></div>
-    <div class="dstat"><div class="ico">◆</div><div class="v">${donSum} ₽</div><div class="k">Донаты</div></div>
-    <div class="dstat"><div class="ico">◎</div><div class="v">${DB.orders.length}</div><div class="k">Заказов</div></div>
+    <div class="dstat"><div class="ico">❋</div><div class="v">${DB.users.length}</div><div class="k">Игроков</div></div>
+    <div class="dstat"><div class="ico">◆</div><div class="v">${pendingUsers+newApps}</div><div class="k">Ждут решения</div></div>
   </div>
-  <div class="panel"><h3 style="margin-bottom:6px">📈 Доход за 7 дней</h3>
-    <div class="chart">${days.map(x => `<div class="chart-col"><div class="chart-sum">${x.sum}₽</div><div class="chart-bar" style="height:${Math.max(4,Math.round(x.sum/maxDay*110))}px"></div><div class="chart-lbl">${x.label}</div></div>`).join('')}</div>
-  </div>
-  <div class="grid c2" style="margin-top:22px">
-    <div class="panel"><h3 style="margin-bottom:12px">🕒 Летапись</h3>
+  <div class="grid c2" style="margin-top:22px">  <div class="grid c2" style="margin-top:22px">
+    <div class="panel"><h3 style="margin-bottom:12px">◎ Летапись</h3>
       <div class="feed">${feed.length ? feed.map(f => `<div class="feed-item"><span class="fi">${f.ico}</span><span>${f.text}</span><span class="ft">${fmtDate(f.t)}</span></div>`).join('') : '<p class="muted small">Событий пока нет.</p>'}</div>
-    </div>
-    <div class="panel"><h3 style="margin-bottom:12px">Последние донаты</h3>
-      ${(DB.donations||[]).slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,5).map(d => `<div class="kv"><b>${esc(d.nick)}</b><span style="color:var(--gold);font-weight:800">+${d.amount} ₽</span></div>`).join('') || '<p class="muted small">Донатов нет.</p>'}
     </div>
   </div>`;
 }
@@ -2130,77 +1899,11 @@ function admUsers(){
   </div>`;
 }
 
-let editingProduct = null;
-function admShop(){
-  const list = DB.products.slice().reverse();
-  return `<div class="panel">
-    <h3 style="margin-bottom:12px">${editingProduct ? '✏️ Редактировать товар' : '➕ Добавить товар'}</h3>
-    <form onsubmit="return false" id="productForm" class="admin-grid">
-      <div><label class="label">Название</label><input class="input" id="p_name" required placeholder="Ранг «Легенда»"></div>
-      <div><label class="label">Цена (₽)</label><input class="input" id="p_price" type="number" min="1" required placeholder="299"></div>
-      <div><label class="label">Иконка (эмодзи)</label><input class="input" id="p_icon" maxlength="8" placeholder="👑"></div>
-      <div><label class="label">Описание</label><input class="input" id="p_desc" placeholder="Краткое описание"></div>
-      <div class="full" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
-        <input type="checkbox" id="p_home" ${editingProduct && editingProduct.home ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--pink);cursor:pointer">
-        <label for="p_home" style="cursor:pointer;font-weight:600;color:var(--text)">Показывать на главной</label>
-      </div>
-      <div class="full"><button class="mc-btn" type="submit">${editingProduct?'💾 Сохранить изменения':'➕ Добавить'}</button>
-      ${editingProduct ? '<button class="mc-btn ghost" type="button" data-act="product-cancel">Отмена</button>' : ''}</div>
-    </form>
-  </div>
-  <div class="panel" style="margin-top:22px">
-    <h3 style="margin-bottom:12px">Товары (${list.length})</h3>
-    ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Товар</th><th>Цена</th><th>Действия</th></tr></thead><tbody>
-      ${list.map(p => `<tr><td><b>${esc(p.icon)}</b> ${esc(p.name)}<br><span class="muted small">${esc(p.desc)}</span></td>
-        <td><b style="color:var(--gold)">${p.price} ₽</b></td>
-        <td style="white-space:nowrap"><button class="mc-btn sm" data-act="product-edit" data-id="${p.id}">✏️</button>
-        <button class="mc-btn red sm" data-act="product-del" data-id="${p.id}">🗑</button></td></tr>`).join('')}
-    </tbody></table></div>` : '<p class="muted small">Товаров нет.</p>'}
-  </div>`;
-}
-
-function admDonations(){
-  const list = (DB.donations || []).slice().sort((a, b) => b.createdAt - a.createdAt);
-  const total = list.reduce((s, d) => s + (Number(d.amount) || 0), 0);
-  const newCnt = list.filter(d => d.status === 'new').length;
-  return `<div class="dash-stats">
-    <div class="dstat"><div class="ico">◆</div><div class="v">${total} ₽</div><div class="k">Всего донатов</div></div>
-    <div class="dstat"><div class="ico">📦</div><div class="v">${list.length}</div><div class="k">Сессий донатов</div></div>
-    <div class="dstat"><div class="ico">⏳</div><div class="v">${newCnt}</div><div class="k">Ждут подтверждения</div></div>
-  </div>
-  <div class="panel">
-    <h3 style="margin-bottom:14px">Все донаты (${list.length})</h3>
-    ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Ник</th><th>Сумма</th><th>Сбер / Способ</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
-      ${list.map(d => `<tr>
-        <td><b>${esc(d.nick)}</b></td>
-        <td style="color:var(--gold);font-weight:800">+${Number(d.amount)||0} ₽</td>
-        <td class="muted small">${esc(d.phone ? d.phone : d.method)}</td>
-        <td class="muted small" style="max-width:220px">${esc(d.message || '—')}</td>
-        <td class="muted small">${fmtDate(d.createdAt)}</td>
-        <td>${d.status==='new'?'<span class="badge gold">новый</span>':'<span class="badge green">подтверждён</span>'}</td>
-        <td style="white-space:nowrap">${d.status==='new'?`<button class="mc-btn sm" data-act="don-confirm" data-id="${d.id}">✅</button>`:''}
-        <button class="mc-btn red sm" data-act="don-del" data-id="${d.id}">🗑</button></td>
-      </tr>`).join('')}
-    </tbody></table></div>` : '<p class="muted small">Донатов пока нет.</p>'}
-  </div>
-  <form onsubmit="return false" id="donForm" class="panel" style="margin-top:22px">
-    <h3 style="margin-bottom:14px">➕ Добавить донат</h3>
-    <div class="admin-grid">
-      <div><label class="label">Ник донора</label><input class="input" id="d_nick" required placeholder="ник донора"></div>
-      <div><label class="label">Сумма (₽)</label><input class="input" id="d_amount" type="number" min="1" required placeholder="500"></div>
-      <div><label class="label">Номер Сбера (необязательно)</label><input class="input" id="d_phone" placeholder="+7XXXXXXXXXX"></div>
-      <div><label class="label">Способ</label><input class="input" id="d_method" placeholder="Tinkoff / QIWI / Card"></div>
-      <div><label class="label">Сообщение</label><input class="input" id="d_message" placeholder="Спасибо за сервер!"></div>
-      <div class="full"><button class="mc-btn" type="submit">➕ Добавить</button></div>
-    </div>
-  </form>`;
-}
-
 function admContent(){
   const c = DB.content;
   return `<form onsubmit="return false" id="contentForm">
   <div class="panel">
-    <h3 style="margin-bottom:14px">✏️ Тексты сайта</h3>
+    <h3 style="margin-bottom:14px">✦ Тексты сайта</h3>
     <div class="admin-grid">
       <div><label class="label">Название сервера</label><input class="input" id="c_serverName" value="${esc(c.serverName)}"></div>
       <div><label class="label">Слоган (под заголовком)</label><input class="input" id="c_tagline" value="${esc(c.tagline)}"></div>
@@ -2266,43 +1969,12 @@ function admSettings(){
       <div id="wlList" style="margin-top:10px;font-size:.8rem;color:var(--muted);min-height:20px"></div>
     </div>
     <div class="panel">
-      <h3 style="margin-bottom:14px">⚠️ Опасная зона</h3>
-      <p class="muted small" style="margin-bottom:14px">Полный сброс сайта: все пользователи, заявки, заказы, товары и настройки вернутся к исходным. Админ-аккаунт ${esc(ADMIN_NICK)} будет создан заново с паролем по умолчанию.</p>
-      <button class="mc-btn red" data-act="admin-reset">🗑 Сбросить весь сайт</button>
-      <p class="form-hint">Сброс возвращает сайт к начальным настройкам. Все аккаунты, заявки и донаты будут удалены.</p>
+      <h3 style="margin-bottom:14px">▲ Опасная зона</h3>
+      <p class="muted small" style="margin-bottom:14px">Полный сброс сайта: все пользователи, заявки и настройки вернутся к исходным. Админ-аккаунт ${esc(ADMIN_NICK)} будет создан заново с паролем по умолчанию.</p>
+      <button class="mc-btn red" data-act="admin-reset">✕ Сбросить весь сайт</button>
+      <p class="form-hint">Сброс возвращает сайт к начальным настройкам. Все аккаунты и заявки будут удалены.</p>
     </div>
   </div>`;
-}
-
-/* ============ корзина ============ */
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e) { cart = []; }
-function saveCart(){ try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){} }
-function renderCart(){
-  const body = $('#cartBody'), foot = $('#cartFoot');
-  if (!body) return;
-  if (!cart.length){
-    body.innerHTML = '<div class="cart-empty">◎<br>Корзина пуста<br><span class="small">Загляни в магазин!</span></div>';
-    foot.innerHTML = '';
-  } else {
-    const total = cart.reduce((s, id) => { const p = DB.products.find(x => x.id === id); return s + (p ? p.price : 0); }, 0);
-    body.innerHTML = cart.map(id => { const p = DB.products.find(x => x.id === id); if (!p) return '';
-      return `<div class="cart-row"><span class="ci">${esc(p.icon)}</span><span class="cn">${esc(p.name)}</span><span class="cp">${p.price} ₽</span><button class="icon-btn" data-act="cart-remove" data-id="${p.id}">✕</button></div>`;
-    }).join('');
-    foot.innerHTML = `<div class="kv"><b>Итого</b><span style="color:var(--gold);font-weight:900">${total} ₽</span></div>
-      <button class="mc-btn gold block" style="margin-top:12px" data-act="checkout">💳 Оформить заказ</button>
-      <p class="form-hint" style="text-align:center">Оплата: заказ сразу появится у администрации.</p>`;
-  }
-  const cnt = $('#cartCount');
-  if (cnt && cnt.textContent !== String(cart.length)){
-    cnt.textContent = cart.length;
-    cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump');
-  }
-}
-function toggleCart(force){
-  const d = $('#cartDrawer'), o = $('#drawerOverlay');
-  const open = force !== undefined ? force : !d.classList.contains('open');
-  d.classList.toggle('open', open); o.classList.toggle('open', open);
 }
 
 /* ============ эффекты 2.0 ============ */
@@ -2465,14 +2137,12 @@ function render(){
   else if (r === 'faq') view = vFaq();
   else if (r === 'clans') view = vClans();
   else if (r === 'news') view = vNews();
-  else if (r === 'shop') view = vShop();
   else if (r === 'apply') view = vApply();
   else if (r === 'account') view = vAccount();
   else if (r === 'admin') view = vAdmin();
   else view = vHome();
   app.innerHTML = navHtml() + view + footerHtml();
   app.classList.remove('page'); void app.offsetWidth; app.classList.add('page');
-  renderCart();
   initReveals();
   initEffects();
   if (typeof _conInit === 'function') _conInit();
@@ -2501,7 +2171,6 @@ function me(){ return DB.users.find(u => u.id === SID); }
 
 /* ============ действия ============ */
 const actions = {
-  'toggle-cart': () => toggleCart(),
   'copy-ip': () => {
     const ip = DB.content.ip;
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ip).then(() => toast('❋ IP скопирован: ' + ip, 'ok'), () => toast('IP сервера: ' + ip));
@@ -2511,25 +2180,8 @@ const actions = {
 
   'admin-tab': (el, id) => { admTab = id; render(); window.scrollTo(0, 0); },
   'back-top': () => window.scrollTo({ top: 0, behavior: 'smooth' }),
-  'add-cart': (el, id) => {
-    cart.push(id); saveCart();
-    toast('✅ Добавлено в корзину', 'ok');
-    renderCart();
-    const d = $('#cartDrawer'); if (d && !d.classList.contains('open')) toggleCart(true);
-  },
-  'cart-remove': (el, id) => { cart = cart.filter(x => x !== id); saveCart(); renderCart(); },
-  'checkout': () => {
-    if (!me()){ toast('Сначала войдите в аккаунт', 'err'); go('login'); render(); return; }
-    if (!cart.length) return;
-    const items = cart.map(id => DB.products.find(p => p.id === id)).filter(Boolean);
-    const total = items.reduce((s, p) => s + p.price, 0);
-    DB.orders.push({ id: uid(), nick: me().nick, items, total, createdAt: Date.now(), status: 'new' });
-    saveDB(); cart = []; saveCart(); renderCart();
-    toast('💳 Заказ оформлен! Он появится у администрации.', 'ok');
-    toggleCart(false);
-  },
-  'user-approve': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'approved'; saveDB(); if (await syncCheck()){ await syncCall('/user-status', { nick: u.nick, status: 'approved' }); await syncWhitelist('add', u.nick); } toast('✅ Проходка одобрена: ' + u.nick + ' (синхронизировано + добавлен в whitelist)', 'ok'); render(); },
-  'user-ban': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'banned'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'banned' }); toast('🔨 Забанен: ' + u.nick + ' (синхронизировано)', 'err'); render(); },
+  'user-approve': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'approved'; saveDB(); if (await syncCheck()){ await syncCall('/user-status', { nick: u.nick, status: 'approved' }); await syncWhitelist('add', u.nick); } toast('✓ Проходка одобрена: ' + u.nick + ' (синхронизировано + добавлен в whitelist)', 'ok'); render(); },
+  'user-ban': async (el, id) => { const u = DB.users.find(x => x.id === id); if (!u) return; u.status = 'banned'; saveDB(); if (await syncCheck()) await syncCall('/user-status', { nick: u.nick, status: 'banned' }); toast('⚠ Забанен: ' + u.nick + ' (синхронизировано)', 'err'); render(); },
   'app-approve': async (el, id) => {
     const a = DB.apps.find(x => x.id === id);
     if (!a) return;
@@ -2546,7 +2198,7 @@ const actions = {
     toast('✅ Заявка одобрена: ' + a.nick + ' (синхронизировано + в whitelist)', 'ok');
     render();
   },
-  'app-reject': (el, id) => { const a = DB.apps.find(x => x.id === id); if (a){ a.status = 'rejected'; saveDB(); toast('❌ Заявка отклонена'); render(); } },
+  'app-reject': (el, id) => { const a = DB.apps.find(x => x.id === id); if (a){ a.status = 'rejected'; saveDB(); toast('✕ Заявка отклонена'); render(); } },
   'user-role': async (el, id) => {
     const u = DB.users.find(x => x.id === id);
     if (!u) return;
@@ -2569,11 +2221,6 @@ const actions = {
     const u = DB.users.find(x => x.id === id);
     if (u){ DB.users = DB.users.filter(x => x.id !== id); saveDB(); toast('Пользователь удалён: ' + u.nick); render(); }
   },
-  'product-edit': (el, id) => { editingProduct = DB.products.find(x => x.id === id); render(); },
-  'product-del': (el, id) => { DB.products = DB.products.filter(x => x.id !== id); saveDB(); toast('Товар удалён'); render(); },
-  'product-cancel': () => { editingProduct = null; render(); },
-  'don-confirm': (el, id) => { const d = (DB.donations||[]).find(x => x.id === id); if (d){ d.status = 'confirmed'; saveDB(); toast('✅ Донат подтверждён', 'ok'); render(); } },
-  'don-del': (el, id) => { DB.donations = (DB.donations||[]).filter(x => x.id !== id); saveDB(); toast('Донат удалён'); render(); },
   'admin-pass': async () => {
     const me = me();
     if (!me || me.role !== 'admin'){ toast('Нет доступа', 'err'); return; }
@@ -2641,7 +2288,7 @@ const actions = {
   'admin-reset': () => {
     if (!confirm('Точно сбросить ВЕСЬ сайт? Все данные будут удалены.')) return;
     if (!confirm('Последний шанс передумать. Сбросить?')) return;
-    localStorage.removeItem(DB_KEY); localStorage.removeItem(CART_KEY);
+    localStorage.removeItem(DB_KEY);
     DB = seedDB(); ensureAdmin(); SID = null; localStorage.removeItem(SES_KEY);
     cart = []; editingProduct = null; admTab = 'overview';
     toast('Сайт сброшен к исходному состоянию');
@@ -2883,9 +2530,6 @@ window._conHelp = function(){
   window._conLog('/sync — принудительно синхронизировать с плагином', 'out');
   window._conLog('/users — список всех пользователей', 'out');
   window._conLog('/apps — список заявок на проходку', 'out');
-  window._conLog('/orders — список заказов в магазине', 'out');
-  window._conLog('/donates — список донатов', 'out');
-  window._conLog('/products — список товаров в магазине', 'out');
   window._conLog('/stats — статистика сайта', 'out');
   window._conLog('/ban &lt;ник&gt; — забанить пользователя', 'err');
   window._conLog('/unban &lt;ник&gt; — разбанить пользователя', 'ok');
@@ -3016,39 +2660,10 @@ window._conApps = function(){
   });
   window._conLog('  Всего: ' + DB.apps.length + ' заявок', 'ok');
 };
-window._conOrders = function(){
-  window._conLog('<span class="log-cmd">/orders</span>', 'out');
-  if (!DB.orders || !DB.orders.length){ window._conLog('  Заказов нет.', 'out'); return; }
-  DB.orders.forEach(function(o){
-    window._conLog('  ◎ #' + esc(o.id) + ' ' + esc(o.product) + ' — ' + esc(o.status) + ' (' + o.price + ' ₽)', 'out');
-  });
-  window._conLog('  Всего: ' + DB.orders.length + ' заказов', 'ok');
-};
-window._conDonates = function(){
-  window._conLog('<span class="log-cmd">/donates</span>', 'out');
-  if (!DB.donations || !DB.donations.length){ window._conLog('  Донатов нет.', 'out'); return; }
-  var total = DB.donations.reduce(function(s,d){return s+(Number(d.amount)||0);},0);
-  DB.donations.forEach(function(d){
-    window._conLog('  ◆ ' + esc(d.nick) + ' — ' + (Number(d.amount)||0) + ' ₽ [' + esc(d.status) + '] ' + esc(d.phone || d.method), 'out');
-  });
-  window._conLog('  Всего: ' + DB.donations.length + ' донатов, ' + total + ' ₽', 'ok');
-};
-window._conProducts = function(){
-  window._conLog('<span class="log-cmd">/products</span>', 'out');
-  if (!DB.products || !DB.products.length){ window._conLog('  Товаров нет.', 'out'); return; }
-  DB.products.forEach(function(p){
-    window._conLog('  📦 ' + esc(p.name) + ' — ' + p.price + ' ₽', 'out');
-  });
-  window._conLog('  Всего: ' + DB.products.length + ' товаров', 'ok');
-};
 window._conStats = function(){
-  var totalDon = (DB.donations||[]).reduce(function(s,d){return s+(Number(d.amount)||0);},0);
   window._conLog('<span class="log-cmd">/stats</span>', 'out');
   window._conLog('  ● Пользователей: ' + DB.users.length, 'out');
   window._conLog('  ◆ Заявок: ' + (DB.apps||[]).length, 'out');
-  window._conLog('  ◎ Заказов: ' + (DB.orders||[]).length, 'out');
-  window._conLog('  📦 Товаров: ' + (DB.products||[]).length, 'out');
-  window._conLog('  ◆ Донатов: ' + (DB.donations||[]).length + ' (' + totalDon + ' ₽)', 'out');
   window._conLog('  🔄 Синхронизация: ' + (SYNC_ONLINE ? 'ONLINE' : 'OFFLINE'), SYNC_ONLINE ? 'ok' : 'err');
 };
 window._conBan = function(nick){
@@ -3173,12 +2788,6 @@ function sendConsole(){
     window._conUsers();
   } else if (name === '/apps'){
     window._conApps();
-  } else if (name === '/orders'){
-    window._conOrders();
-  } else if (name === '/donates'){
-    window._conDonates();
-  } else if (name === '/products'){
-    window._conProducts();
   } else if (name === '/stats'){
     window._conStats();
   } else if (name === '/ban'){
@@ -3322,7 +2931,7 @@ document.addEventListener('keydown', function(e){
       var val = e.target.value.trim();
       if (!val.startsWith('/')) return;
       var cmds = ['/broadcast','/superbroadcast','/question','/vote','/votelist','/voteclose','/poll',
-        '/ping','/sync','/users','/apps','/orders','/donates','/products','/stats',
+        '/ping','/sync','/users','/apps','/stats',
         '/ban','/unban','/kick','/approve','/reject','/rank','/coins','/notice','/wl','/rules','/about','/clear','/help'];
       var matches = cmds.filter(function(c){ return c.startsWith(val); });
       if (matches.length === 1){
@@ -3424,25 +3033,6 @@ document.addEventListener('submit', async e => {
     if (await syncCheck()) syncOk = await syncApply(nick, age, about, reason);
     toast(syncOk ? 'Заявка отправлена и зарегистрирована на сервере!' : 'Заявка отправлена! Админ рассмотрит её в админ-панели.', 'ok');
     f.reset(); render();
-  }
-  if (f.id === 'donForm'){
-    e.preventDefault();
-    const nick = $('#d_nick').value.trim(), amount = parseInt($('#d_amount').value, 10);
-    const method = $('#d_method').value.trim() || 'Не указан', message = $('#d_message').value.trim();
-    const phone = $('#d_phone') ? $('#d_phone').value.trim() : '';
-    if (!nick || !amount || amount < 1){ toast('Заполни ник и сумму', 'err'); return; }
-    // Номер Сбера: если не указан — генерируем виртуальный
-    let donPhone = phone;
-    if (!donPhone || !/^\+?\d{11,12}$/.test(donPhone)){
-      donPhone = '+7' + Math.floor(40000000000 + Math.random() * 59999999999);
-    }
-    if (!DB.donations) DB.donations = [];
-    DB.donations.push({ id: uid(), nick, amount, method, message, phone: donPhone, createdAt: Date.now(), status: 'new' });
-    saveDB();
-    let syncOk = true;
-    if (await syncCheck()) syncOk = await syncDonate(nick, amount, method, message, donPhone);
-    toast('💌 Донат отправлен на проверку админу. Ожидайте подтверждения в течение 30 минут.', 'ok');
-    render();
   }
   if (f.id === 'contentForm'){
     e.preventDefault();
